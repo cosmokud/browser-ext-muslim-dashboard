@@ -128,20 +128,25 @@
       this._chartRaf = null;
     }
 
+    this._chartAnim = null;
+
+    const canvas = this.weatherChart;
+    if (!canvas) return;
+
+    // The reveal is a compositor-only CSS animation, so the canvas is painted
+    // once instead of re-drawing the whole chart on every frame.
+    canvas.classList.remove("weather-chart-reveal");
+
     if (
       this.isPerformanceModeEnabled() ||
       !this.isHighestVisualFidelityEnabled()
     ) {
-      this._chartAnim = null;
       return;
     }
 
-    this._chartAnim = {
-      start: performance.now(),
-      duration: 520,
-      stagger: 16,
-      metric: this.selectedMetric || "temperature",
-    };
+    // Reading the layout after the class removal restarts the animation.
+    void canvas.offsetWidth;
+    canvas.classList.add("weather-chart-reveal");
   }
 
   _applyWeatherIconAnimation(weatherCode) {
@@ -151,6 +156,16 @@
     ["weather-anim-sunny", "weather-anim-cloudy", "weather-anim-rainy"].forEach(
       (c) => cls.remove(c),
     );
+
+    // Decorative only: don't attach an infinite animation the other quality
+    // modes would have to disable again.
+    if (
+      this.isPerformanceModeEnabled() ||
+      !this.isHighestVisualFidelityEnabled()
+    ) {
+      return;
+    }
+
     if (!Number.isFinite(code)) return;
 
     if (code === 0 || code === 1) {

@@ -210,24 +210,9 @@
 
     const bars = new Array(points);
 
-    const nowMs = performance.now();
-    const anim = this._chartAnim;
-    const performanceModeEnabled = this.isPerformanceModeEnabled();
-    const highestVisualFidelityEnabled = this.isHighestVisualFidelityEnabled();
-    const shouldAnimate =
-      !performanceModeEnabled &&
-      highestVisualFidelityEnabled &&
-      !!anim &&
-      anim.metric === metric &&
-      nowMs - anim.start < anim.duration + points * anim.stagger + 60;
-
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-    const scaleForIndex = (i) => {
-      if (!shouldAnimate || !anim) return 1;
-      const local = (nowMs - anim.start - i * anim.stagger) / anim.duration;
-      const t = Math.max(0, Math.min(1, local));
-      return easeOutCubic(t);
-    };
+    // The intro reveal is a CSS animation on the canvas element, so the chart
+    // is painted once at full size instead of once per frame while it grows.
+    const scaleForIndex = (i) => 1;
 
     ctx.save();
     ctx.globalAlpha = 0.92;
@@ -376,11 +361,7 @@
       ctx.fillText(hourLabel, x, plotBottom + 6);
     }
 
-    if (shouldAnimate) {
-      this._chartRaf = requestAnimationFrame(() => this.renderHourlyChart());
-    } else {
-      this._chartAnim = null;
-    }
+    this._chartAnim = null;
 
     return;
   }
