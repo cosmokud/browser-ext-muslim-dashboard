@@ -7,6 +7,9 @@
 class StorageManager {
   constructor() {
     this.prefix = "muslimDashboard_";
+    // Last merged settings blob plus the raw string it came from, so repeated
+    // reads during a timer tick skip the defaults build and normalisation pass.
+    this._settingsCache = null;
   }
 
   getCoordinateExample() {
@@ -616,10 +619,62 @@ class StorageManager {
 
   /**
    * Get settings with defaults
+   *
+   * Rebuilding the default blob and re-running every normalisation pass on
+   * each call is wasted work when nothing was written; the countdown and the
+   * card renderers ask for settings on a timer. The merge is reused while the
+   * raw stored string is unchanged, and a copy is returned so a caller that
+   * edits the result cannot corrupt the snapshot.
    */
   getSettings() {
+    let rawSettings = null;
+    try {
+      rawSettings = localStorage.getItem(this.prefix + "settings");
+    } catch (e) {
+      rawSettings = null;
+    }
+
+    if (this._settingsCache && this._settingsCache.raw === rawSettings) {
+      return this.cloneSettingsSnapshot(this._settingsCache.value);
+    }
+
+    const merged = this.buildSettingsSnapshot(rawSettings);
+    this._settingsCache = { raw: rawSettings, value: merged };
+    return this.cloneSettingsSnapshot(merged);
+  }
+
+  cloneSettingsSnapshot(settings) {
+    try {
+      if (typeof structuredClone === "function") {
+        return structuredClone(settings);
+      }
+    } catch (e) {
+      // Fall through to the JSON copy below.
+    }
+
+    try {
+      return JSON.parse(JSON.stringify(settings));
+    } catch (e) {
+      return settings;
+    }
+  }
+
+  parseRawSettings(rawSettings) {
+    if (typeof rawSettings !== "string") return {};
+
+    try {
+      const parsed = JSON.parse(rawSettings);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? parsed
+        : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  buildSettingsSnapshot(rawSettings) {
     const defaults = this.getDefaultSettings();
-    const storedRaw = this.get("settings", {});
+    const storedRaw = this.parseRawSettings(rawSettings);
     const stored =
       storedRaw && typeof storedRaw === "object" && !Array.isArray(storedRaw)
         ? { ...storedRaw }
