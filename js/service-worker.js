@@ -1154,6 +1154,9 @@ async function stopPocketQuranOffscreenPlayback() {
 
 // Listen for manual reschedule request from settings
 chrome.runtime.onMessage?.addListener?.((message, sender, sendResponse) => {
+  // Only this extension's own pages may drive the worker's schedules.
+  if (!chrome.runtime?.id || sender?.id !== chrome.runtime.id) return;
+
   if (message?.type === "md_reschedule_fasting") {
     scheduleFastingNotifications();
     return;

@@ -142,7 +142,15 @@
       return;
     }
 
-    const url = String(engine.url).split("%s").join(encodeURIComponent(q));
+    // Engine URLs are user-editable, so only http(s) may be opened. A stored
+    // javascript: or data: template would otherwise run in this page.
+    const engineUrl = String(engine.url || "").trim();
+    if (!/^https?:\/\//i.test(engineUrl)) {
+      this.notify("That search engine URL is not allowed.", "error");
+      return;
+    }
+
+    const url = engineUrl.split("%s").join(encodeURIComponent(q));
 
     // Remember last used engine.
     this.selectedId = engine.id;
