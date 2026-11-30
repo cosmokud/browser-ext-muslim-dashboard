@@ -13,6 +13,110 @@
   }
 })(StickyNotesManager.prototype, class {
 
+  /**
+   * Note content comes from contenteditable and from the stored blob, so it is
+   * rebuilt from an allowlist before it reaches innerHTML. Anything outside the
+   * list is dropped while the text it wrapped is kept.
+   */
+  sanitizeNoteHtml(value) {
+    const template = document.createElement("template");
+    template.innerHTML = String(value || "");
+
+    const allowedTags = new Set([
+      "p",
+      "div",
+      "br",
+      "span",
+      "b",
+      "strong",
+      "i",
+      "em",
+      "u",
+      "s",
+      "strike",
+      "del",
+      "ul",
+      "ol",
+      "li",
+      "h1",
+      "h2",
+      "h3",
+      "blockquote",
+      "a",
+    ]);
+
+    // Elements whose text content is code or a fallback, never note text.
+    const droppedTags = new Set([
+      "script",
+      "style",
+      "iframe",
+      "frame",
+      "frameset",
+      "object",
+      "embed",
+      "link",
+      "meta",
+      "base",
+      "title",
+      "noscript",
+      "template",
+      "svg",
+      "math",
+      "form",
+      "input",
+      "button",
+      "textarea",
+      "select",
+    ]);
+
+    const unwrap = (element) => {
+      const parent = element.parentNode;
+      if (!parent) return;
+      while (element.firstChild) parent.insertBefore(element.firstChild, element);
+      parent.removeChild(element);
+    };
+
+    const clean = (node) => {
+      Array.from(node.childNodes || []).forEach((child) => {
+        if (child.nodeType === 3) return;
+        if (child.nodeType !== 1) {
+          child.remove();
+          return;
+        }
+
+        const tag = child.tagName.toLowerCase();
+        const href =
+          tag === "a" ? String(child.getAttribute("href") || "").trim() : "";
+
+        Array.from(child.attributes || []).forEach((attribute) =>
+          child.removeAttribute(attribute.name),
+        );
+
+        if (droppedTags.has(tag)) {
+          child.remove();
+          return;
+        }
+
+        if (!allowedTags.has(tag) || (tag === "a" && !/^https?:\/\//i.test(href))) {
+          clean(child);
+          unwrap(child);
+          return;
+        }
+
+        if (tag === "a") {
+          child.setAttribute("href", href);
+          child.setAttribute("target", "_blank");
+          child.setAttribute("rel", "noopener noreferrer");
+        }
+
+        clean(child);
+      });
+    };
+
+    clean(template.content);
+    return template.innerHTML;
+  }
+
   createNote(options = {}) {
     const id = Date.now().toString(36) + Math.random().toString(36).substr(2);
     this.maxZIndex++;
@@ -235,7 +339,7 @@
         </div>
       </div>
       <div class="sticky-note-content" contenteditable="true" spellcheck="true">${
-        note.content
+        this.sanitizeNoteHtml(note.content)
       }</div>
       <div class="sticky-note-toolbar">
         <button class="toolbar-btn" data-command="bold" title="Bold (Ctrl+B)"><b>B</b></button>

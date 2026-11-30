@@ -96,7 +96,7 @@
   getNotePreviewText(note) {
     if (!note) return "(untitled)";
     const temp = document.createElement("div");
-    temp.innerHTML = String(note.content || "");
+    temp.innerHTML = this.sanitizeNoteHtml(note.content);
     const text = String(temp.textContent || "")
       .replace(/\s+/g, " ")
       .trim();
