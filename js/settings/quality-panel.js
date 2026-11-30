@@ -2,6 +2,13 @@
  * SettingsManager: blur, dim and performance quality.
  * Part of the class declared in js/settings/index.js; load this after it.
  */
+
+/**
+ * Share of the Glass Power slider that reaches --ui-blur-multiplier. Every
+ * quality mode uses it, so Highest Visual Fidelity no longer raises every
+ * backdrop blur on the dashboard above the other modes.
+ */
+const UI_BLUR_CEILING = 0.72;
 (function (prototype, members) {
   for (const name of Object.getOwnPropertyNames(members.prototype)) {
     if (name === "constructor") continue;
@@ -93,9 +100,9 @@
     const clamped = SettingsRegistry.coerce("uiBlurPower", powerPercent);
     const baseMultiplier = clamped / 100;
     const highestVisualFidelityEnabled = this.isHighestVisualFidelityEnabled();
-    const effectiveMultiplier = highestVisualFidelityEnabled
-      ? baseMultiplier
-      : Number((baseMultiplier * 0.72).toFixed(3));
+    const effectiveMultiplier = Number(
+      (baseMultiplier * UI_BLUR_CEILING).toFixed(3),
+    );
 
     document.documentElement.style.setProperty(
       "--ui-blur-base-multiplier",

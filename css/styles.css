@@ -5800,13 +5800,15 @@ body.moment-mode
   height: 120%;
   border-radius: 50%;
   background: var(--scrim-dark);
-  -webkit-filter: blur(calc(56px * var(--ui-blur-multiplier, 1)));
-  filter: blur(calc(56px * var(--ui-blur-multiplier, 1)));
+  /* Six of these sit behind the moment-mode columns. A 56px radius costs a
+     4x larger blur pass than 36px for a scrim that reads the same, and the
+     element is static, so it needs no cached will-change layer. */
+  -webkit-filter: blur(calc(36px * var(--ui-blur-multiplier, 1)));
+  filter: blur(calc(36px * var(--ui-blur-multiplier, 1)));
   -webkit-transform: translate3d(-50%, -50%, 0);
   transform: translate3d(-50%, -50%, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  will-change: transform, filter;
   pointer-events: none;
 }
 
