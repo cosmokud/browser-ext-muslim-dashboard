@@ -1828,9 +1828,22 @@ class NotesManager extends BaseManager {
 
     host
       .querySelectorAll(
-        "script, style, iframe, object, embed, frame, frameset, base, meta",
+        "script, style, iframe, object, embed, frame, frameset, base, meta, link, noscript, template, svg, math, form, input, button, textarea, select",
       )
       .forEach((el) => el.remove());
+
+    // Any attribute that can carry a URL or a script is dropped when its value
+    // is not a plain http(s) or relative reference.
+    const urlAttributes = new Set([
+      "href",
+      "src",
+      "xlink:href",
+      "action",
+      "formaction",
+      "srcset",
+      "poster",
+    ]);
+    const unsafeUrl = /^\s*(?:javascript|vbscript|data):/i;
 
     host.querySelectorAll("*").forEach((element) => {
       const attrs = Array.from(element.attributes || []);
@@ -1838,15 +1851,17 @@ class NotesManager extends BaseManager {
         const name = String(attr.name || "").toLowerCase();
         const value = String(attr.value || "");
 
-        if (name.startsWith("on")) {
+        if (name.startsWith("on") || name === "srcdoc") {
           element.removeAttribute(attr.name);
           return;
         }
 
-        if (
-          (name === "href" || name === "src") &&
-          /^\s*javascript:/i.test(value)
-        ) {
+        if (urlAttributes.has(name) && unsafeUrl.test(value)) {
+          element.removeAttribute(attr.name);
+          return;
+        }
+
+        if (name === "style" && /url\s*\(|expression\s*\(/i.test(value)) {
           element.removeAttribute(attr.name);
         }
       });
