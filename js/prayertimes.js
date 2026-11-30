@@ -20,6 +20,7 @@ class PrayerTimesManager {
     this.prayerDisplayDay = null;
     this.countdownLastMinute = null;
     this.countdownLastVisibilityKey = "";
+    this.countdownVisibility = null;
 
     // All available prayer times
     this.allPrayers = [
@@ -574,6 +575,7 @@ class PrayerTimesManager {
 
     this.countdownLastMinute = null;
     this.countdownLastVisibilityKey = "";
+    this.countdownVisibility = null;
 
     this.updateCountdown();
     this.countdownInterval = setInterval(() => {
@@ -585,23 +587,28 @@ class PrayerTimesManager {
    * Update countdown display
    */
   updateCountdown() {
-    const settings = this.storage.getSettings();
-    const visibility = settings.prayerVisibility || {};
-
     const now = new Date();
     const currentMinutes = now.getHours() * 60 + now.getMinutes();
     const currentSeconds = now.getSeconds();
-    const visibilityKey = JSON.stringify(visibility);
 
-    const shouldRefreshPrayerUi =
-      this.countdownLastMinute !== currentMinutes ||
-      this.countdownLastVisibilityKey !== visibilityKey;
+    // The tick runs every second, but the visibility list only changes when
+    // settings are written. Reading and re-merging settings on each tick was
+    // the expensive half of this path, so the snapshot is refreshed when the
+    // minute turns over and dropped by updateSettings() on a real change.
+    const minuteChanged = this.countdownLastMinute !== currentMinutes;
+    let visibility = this.countdownVisibility;
 
-    if (shouldRefreshPrayerUi) {
-      this.refreshPrayerListForDay(visibility);
-      this.highlightPrayer(visibility);
-      this.countdownLastMinute = currentMinutes;
-      this.countdownLastVisibilityKey = visibilityKey;
+    if (!visibility || minuteChanged) {
+      const settings = this.storage.getSettings();
+      visibility = settings.prayerVisibility || {};
+      this.countdownVisibility = visibility;
+
+      if (minuteChanged) {
+        this.refreshPrayerListForDay(visibility);
+        this.highlightPrayer(visibility);
+        this.countdownLastMinute = currentMinutes;
+        this.countdownLastVisibilityKey = JSON.stringify(visibility);
+      }
     }
 
     // Get visible prayers with their times
@@ -679,6 +686,8 @@ class PrayerTimesManager {
   updateSettings(settings) {
     this.configureCalculator(settings);
     this.renderPrayerList(settings.prayerVisibility);
+    // Force the countdown to re-read the visibility list on its next tick.
+    this.countdownVisibility = null;
     this.updatePrayerTimes();
   }
 
