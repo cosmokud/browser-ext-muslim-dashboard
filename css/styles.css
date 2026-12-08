@@ -342,15 +342,15 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb opacity stacks Item Opacity with the dedicated Scrollbar Opacity slider */
+  /* Thumb opacity comes from the Scrollbar Opacity slider only */
   --scrollbar-opacity-factor: 1;
   --scrollbar-thumb: rgba(
     var(--primary-light-rgb),
-    calc(var(--item-opacity-factor) * var(--scrollbar-opacity-factor))
+    var(--scrollbar-opacity-factor)
   );
   --scrollbar-thumb-hover: rgba(
     var(--primary-rgb),
-    calc(var(--item-opacity-factor) * var(--scrollbar-opacity-factor))
+    var(--scrollbar-opacity-factor)
   );
 }
 

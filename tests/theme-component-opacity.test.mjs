@@ -290,8 +290,9 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
   assertRootDeclaration("--component-highlight-active-bg", "var(--theme-highlight-active-bg)");
   // jsdom collapses color-mix(), so read the thumb tokens from the CSS text.
   const css = fs.readFileSync(path.join(repoRoot, "css/styles.css"), "utf8");
-  assert.match(css, /--scrollbar-thumb:[^;]*var\(--item-opacity-factor\)/, "scrollbar thumb must fade with the Item Opacity slider");
-  assert.match(css, /--scrollbar-thumb-hover:[^;]*var\(--item-opacity-factor\)/);
+  assert.match(css, /--scrollbar-thumb:[^;]*var\(--scrollbar-opacity-factor\)/, "scrollbar thumb follows Scrollbar Opacity only");
+  assert.match(css, /--scrollbar-thumb-hover:[^;]*var\(--scrollbar-opacity-factor\)/);
+  assert.doesNotMatch(css, /--scrollbar-thumb:[^;]*var\(--item-opacity-factor\)/);
 
   assertRule('[data-theme-mode="light"]', {
     "--surface-tint-rgb": "15, 23, 42",
