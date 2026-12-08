@@ -688,6 +688,7 @@ class ThemeManager {
     this._mainGridComponentOpacity =
       SettingsRegistry.defaultOf("componentOpacity");
     this._itemOpacity = SettingsRegistry.defaultOf("itemOpacity");
+    this._scrollbarOpacity = SettingsRegistry.defaultOf("scrollbarOpacity");
     this._modalOpacity = SettingsRegistry.defaultOf("modalOpacity");
     this._accentOpacity = SettingsRegistry.defaultOf("accentOpacity");
     this._backgroundAwareFontColorEnabled = false;
@@ -839,6 +840,10 @@ class ThemeManager {
       "itemOpacity",
       themeSettings.itemOpacity,
     );
+    this._scrollbarOpacity = SettingsRegistry.coerce(
+      "scrollbarOpacity",
+      themeSettings.scrollbarOpacity,
+    );
     this._modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
       themeSettings.modalOpacity,
@@ -908,6 +913,7 @@ class ThemeManager {
       glassOpacity: this._glassOpacity,
       componentOpacity: this._mainGridComponentOpacity,
       itemOpacity: this._itemOpacity,
+      scrollbarOpacity: this._scrollbarOpacity,
       modalOpacity: this._modalOpacity,
       accentOpacity: this._accentOpacity,
       backgroundAwareFontColorEnabled: this._backgroundAwareFontColorEnabled,
@@ -959,6 +965,13 @@ class ThemeManager {
    */
   getItemOpacity() {
     return this._itemOpacity;
+  }
+
+  /**
+   * Get current scrollbar thumb opacity percentage
+   */
+  getScrollbarOpacity() {
+    return this._scrollbarOpacity;
   }
 
   /**
@@ -1074,6 +1087,22 @@ class ThemeManager {
       "itemOpacity",
       opacityPercent,
       this._itemOpacity,
+    );
+    this.applyTheme();
+
+    if (save) {
+      this.saveThemeSettings();
+    }
+  }
+
+  /**
+   * Set scrollbar thumb opacity percentage
+   */
+  setScrollbarOpacity(opacityPercent, save = true) {
+    this._scrollbarOpacity = SettingsRegistry.coerce(
+      "scrollbarOpacity",
+      opacityPercent,
+      this._scrollbarOpacity,
     );
     this.applyTheme();
 
@@ -1318,6 +1347,14 @@ class ThemeManager {
   _applyModalOpacity() {
     const root = document.documentElement;
     root.style.setProperty("--modal-opacity", String(this._modalOpacity) + "%");
+  }
+
+  _applyScrollbarOpacity() {
+    const root = document.documentElement;
+    root.style.setProperty(
+      "--scrollbar-opacity-factor",
+      String(this._scrollbarOpacity / 100),
+    );
   }
 
   _applyMainGridComponentOpacity(colors, highlightTokens = null) {
@@ -1641,6 +1678,7 @@ class ThemeManager {
     // Restrict component opacity overrides to main grid components only.
     this._applyMainGridComponentOpacity(colors, highlightTokens);
     this._applyModalOpacity();
+    this._applyScrollbarOpacity();
 
     // Set data attributes for CSS hooks
     root.dataset.theme = this._currentTheme;
@@ -1666,6 +1704,7 @@ class ThemeManager {
           glassOpacity: this._glassOpacity,
           componentOpacity: this._mainGridComponentOpacity,
           itemOpacity: this._itemOpacity,
+          scrollbarOpacity: this._scrollbarOpacity,
           modalOpacity: this._modalOpacity,
           accentOpacity: this._accentOpacity,
         },

@@ -372,6 +372,12 @@ class SettingsManager extends BaseManager {
     this.themeItemOpacityValue = document.getElementById(
       "themeItemOpacityValue",
     );
+    this.themeScrollbarOpacity = document.getElementById(
+      "themeScrollbarOpacity",
+    );
+    this.themeScrollbarOpacityValue = document.getElementById(
+      "themeScrollbarOpacityValue",
+    );
     this.themeModalOpacity = document.getElementById("themeModalOpacity");
     this.themeModalOpacityValue = document.getElementById(
       "themeModalOpacityValue",

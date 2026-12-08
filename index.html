@@ -6738,8 +6738,8 @@
             >
               <label class="setting-label">Item Opacity</label>
               <p class="setting-hint">
-                Controls the inputs, chips, badges, scrollbars, and bars inside
-                main grid cards, independently of Component Opacity.
+                Controls the inputs, chips, badges, and bars inside main grid
+                cards, independently of Component Opacity.
               </p>
               <div class="custom-width-slider">
                 <input
@@ -6750,6 +6750,29 @@
                   value="100"
                 />
                 <span class="custom-width-value" id="themeItemOpacityValue"
+                  >100%</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="setting-group theme-blur-group"
+              id="themeScrollbarOpacityGroup"
+            >
+              <label class="setting-label">Scrollbar Opacity</label>
+              <p class="setting-hint">
+                Controls the vertical and horizontal scrollbar thumbs across the
+                dashboard, on top of Item Opacity.
+              </p>
+              <div class="custom-width-slider">
+                <input
+                  type="range"
+                  id="themeScrollbarOpacity"
+                  min="0"
+                  max="100"
+                  value="100"
+                />
+                <span class="custom-width-value" id="themeScrollbarOpacityValue"
                   >100%</span
                 >
               </div>

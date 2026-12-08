@@ -46,13 +46,27 @@ test("the opacity groups run Component, Item, Card Glass, Modal in the Themes pa
   const modalGroup = document.getElementById("themeModalOpacityGroup");
   const itemGroup = document.getElementById("themeItemOpacityGroup");
   const glassGroup = document.getElementById("themeGlassOpacityGroup");
+  const scrollbarGroup = document.getElementById("themeScrollbarOpacityGroup");
 
   assert.equal(
     itemGroup.previousElementSibling,
     document.getElementById("themeComponentOpacityGroup"),
   );
-  assert.equal(glassGroup.previousElementSibling, itemGroup);
+  assert.equal(scrollbarGroup.previousElementSibling, itemGroup);
+  assert.equal(glassGroup.previousElementSibling, scrollbarGroup);
   assert.equal(modalGroup.previousElementSibling, glassGroup);
+  assert.equal(
+    scrollbarGroup.querySelector(".setting-label").textContent.trim(),
+    "Scrollbar Opacity",
+  );
+  assert.equal(
+    document.getElementById("themeScrollbarOpacity").value,
+    "100",
+  );
+  assert.equal(
+    document.getElementById("themeScrollbarOpacityValue").textContent.trim(),
+    "100%",
+  );
   assert.equal(
     glassGroup.querySelector(".setting-label").textContent.trim(),
     "Card Glass Opacity",
@@ -63,7 +77,7 @@ test("the opacity groups run Component, Item, Card Glass, Modal in the Themes pa
   );
   assert.equal(
     itemGroup.querySelector(".setting-hint").textContent.replace(/\s+/g, " ").trim(),
-    "Controls the inputs, chips, badges, scrollbars, and bars inside main grid cards, independently of Component Opacity.",
+    "Controls the inputs, chips, badges, and bars inside main grid cards, independently of Component Opacity.",
   );
   assert.equal(document.getElementById("themeItemOpacity").value, "100");
   assert.equal(

@@ -55,6 +55,7 @@ class SettingsRegistry {
     uiBlurPower: { default: 100, min: 0, max: 200, round: true },
     componentOpacity: { default: 0, min: 0, max: 100, round: true },
     itemOpacity: { default: 100, min: 0, max: 100, round: true },
+    scrollbarOpacity: { default: 100, min: 0, max: 100, round: true },
     modalOpacity: { default: 97, min: 0, max: 100, round: true },
     accentOpacity: { default: 75, min: 0, max: 100, round: true },
     "theme.glassEnabled": { default: true, boolean: true },
@@ -162,6 +163,7 @@ class SettingsRegistry {
     glassOpacity: "glassOpacity",
     componentOpacity: "componentOpacity",
     itemOpacity: "itemOpacity",
+    scrollbarOpacity: "scrollbarOpacity",
     modalOpacity: "modalOpacity",
     accentOpacity: "accentOpacity",
     backgroundAwareFontColorEnabled: "theme.backgroundAwareFontColorEnabled",
@@ -177,6 +179,7 @@ class SettingsRegistry {
       glassOpacity: SettingsRegistry.defaultOf("glassOpacity"),
       componentOpacity: SettingsRegistry.defaultOf("componentOpacity"),
       itemOpacity: SettingsRegistry.defaultOf("itemOpacity"),
+      scrollbarOpacity: SettingsRegistry.defaultOf("scrollbarOpacity"),
       modalOpacity: SettingsRegistry.defaultOf("modalOpacity"),
       accentOpacity: SettingsRegistry.defaultOf("accentOpacity"),
       backgroundAwareFontColorEnabled: SettingsRegistry.defaultOf(

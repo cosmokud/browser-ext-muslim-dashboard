@@ -55,6 +55,7 @@
       glassOpacity: SettingsRegistry.defaultOf("glassOpacity"),
       componentOpacity: SettingsRegistry.defaultOf("componentOpacity"),
       itemOpacity: SettingsRegistry.defaultOf("itemOpacity"),
+      scrollbarOpacity: SettingsRegistry.defaultOf("scrollbarOpacity"),
       modalOpacity: SettingsRegistry.defaultOf("modalOpacity"),
       accentOpacity: SettingsRegistry.defaultOf("accentOpacity"),
     };
@@ -97,6 +98,12 @@
     const applyThemeItemOpacity = (opacity) => {
       if (window.dashboard?.themes?.setItemOpacity) {
         window.dashboard.themes.setItemOpacity(opacity, false);
+      }
+    };
+
+    const applyThemeScrollbarOpacity = (opacity) => {
+      if (window.dashboard?.themes?.setScrollbarOpacity) {
+        window.dashboard.themes.setScrollbarOpacity(opacity, false);
       }
     };
 
@@ -229,6 +236,39 @@
         const opacity = parseInt(this.themeItemOpacity.value, 10);
         flushThemeSliderUpdate("itemOpacity", () =>
           applyThemeItemOpacity(opacity),
+        );
+        this.scheduleAutoSave(120);
+      });
+    }
+
+    // Scrollbar thumb opacity slider
+    if (this.themeScrollbarOpacity) {
+      this.themeScrollbarOpacity.addEventListener("input", () => {
+        this.updateThemeScrollbarOpacityLabel();
+        const opacity = parseInt(this.themeScrollbarOpacity.value, 10);
+
+        scheduleThemeSliderUpdate("scrollbarOpacity", () =>
+          applyThemeScrollbarOpacity(opacity),
+        );
+      });
+
+      this.themeScrollbarOpacity.addEventListener("change", () => {
+        this.updateThemeScrollbarOpacityLabel();
+        const opacity = parseInt(this.themeScrollbarOpacity.value, 10);
+        flushThemeSliderUpdate("scrollbarOpacity", () =>
+          applyThemeScrollbarOpacity(opacity),
+        );
+      });
+
+      this.themeScrollbarOpacity.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        this.themeScrollbarOpacity.value = String(
+          themeSliderDefaults.scrollbarOpacity,
+        );
+        this.updateThemeScrollbarOpacityLabel();
+        const opacity = parseInt(this.themeScrollbarOpacity.value, 10);
+        flushThemeSliderUpdate("scrollbarOpacity", () =>
+          applyThemeScrollbarOpacity(opacity),
         );
         this.scheduleAutoSave(120);
       });
@@ -509,6 +549,10 @@
       "itemOpacity",
       parseInt(this.themeItemOpacity?.value, 10),
     );
+    const scrollbarOpacity = SettingsRegistry.coerce(
+      "scrollbarOpacity",
+      parseInt(this.themeScrollbarOpacity?.value, 10),
+    );
     const modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
       parseInt(this.themeModalOpacity?.value, 10),
@@ -555,6 +599,7 @@
       glassOpacity: glassOpacity,
       componentOpacity: componentOpacity,
       itemOpacity: itemOpacity,
+      scrollbarOpacity: scrollbarOpacity,
       modalOpacity: modalOpacity,
       accentOpacity: accentOpacity,
       backgroundAwareFontColorEnabled: backgroundAwareFontColorEnabled,
@@ -611,6 +656,10 @@
         typeof themeManager.getItemOpacity === "function"
           ? themeManager.getItemOpacity()
           : null;
+      const currentScrollbarOpacity =
+        typeof themeManager.getScrollbarOpacity === "function"
+          ? themeManager.getScrollbarOpacity()
+          : null;
       const currentModalOpacity =
         typeof themeManager.getModalOpacity === "function"
           ? themeManager.getModalOpacity()
@@ -657,6 +706,13 @@
         typeof themeManager.setItemOpacity === "function"
       ) {
         themeManager.setItemOpacity(itemOpacity, false);
+      }
+
+      if (
+        currentScrollbarOpacity !== scrollbarOpacity &&
+        typeof themeManager.setScrollbarOpacity === "function"
+      ) {
+        themeManager.setScrollbarOpacity(scrollbarOpacity, false);
       }
 
       if (

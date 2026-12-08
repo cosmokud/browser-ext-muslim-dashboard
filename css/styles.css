@@ -342,10 +342,16 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb fill follows Item Opacity: fully transparent at 0%. Chrome paints scrollbar
-     parts as bitmaps, so box-shadow/filter are ignored; only the color matters. */
-  --scrollbar-thumb: rgba(var(--primary-light-rgb), var(--item-opacity-factor));
-  --scrollbar-thumb-hover: rgba(var(--primary-rgb), var(--item-opacity-factor));
+  /* Thumb opacity stacks Item Opacity with the dedicated Scrollbar Opacity slider */
+  --scrollbar-opacity-factor: 1;
+  --scrollbar-thumb: rgba(
+    var(--primary-light-rgb),
+    calc(var(--item-opacity-factor) * var(--scrollbar-opacity-factor))
+  );
+  --scrollbar-thumb-hover: rgba(
+    var(--primary-rgb),
+    calc(var(--item-opacity-factor) * var(--scrollbar-opacity-factor))
+  );
 }
 
 [data-theme-mode="light"] {

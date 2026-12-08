@@ -160,6 +160,18 @@
     }
     this.updateThemeItemOpacityLabel();
 
+    // Load scrollbar thumb opacity
+    const scrollbarOpacity = SettingsRegistry.coerce(
+      "scrollbarOpacity",
+      themeSettings.scrollbarOpacity,
+      window.dashboard?.themes?.getScrollbarOpacity?.() ??
+        SettingsRegistry.defaultOf("scrollbarOpacity"),
+    );
+    if (this.themeScrollbarOpacity) {
+      this.themeScrollbarOpacity.value = String(scrollbarOpacity);
+    }
+    this.updateThemeScrollbarOpacityLabel();
+
     // Load modal panel opacity
     const modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
@@ -292,8 +304,18 @@
     }
   }
 
-  updateThemeModalOpacityLabel() {
-    if (this.themeModalOpacityValue && this.themeModalOpacity) {
+  updateThemeScrollbarOpacityLabel() {
+    if (this.themeScrollbarOpacityValue && this.themeScrollbarOpacity) {
+      const clamped = SettingsRegistry.coerce(
+        "scrollbarOpacity",
+        parseInt(this.themeScrollbarOpacity.value, 10),
+      );
+      this.themeScrollbarOpacity.value = String(clamped);
+      this.themeScrollbarOpacityValue.textContent = clamped + "%";
+    }
+  }
+
+  updateThemeModalOpacityLabel() {    if (this.themeModalOpacityValue && this.themeModalOpacity) {
       const clamped = SettingsRegistry.coerce(
         "modalOpacity",
         parseInt(this.themeModalOpacity.value, 10),

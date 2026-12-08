@@ -272,6 +272,7 @@ class StorageManager {
         glassOpacity: SettingsRegistry.defaultOf("glassOpacity"),
         componentOpacity: SettingsRegistry.defaultOf("componentOpacity"),
         itemOpacity: SettingsRegistry.defaultOf("itemOpacity"),
+        scrollbarOpacity: SettingsRegistry.defaultOf("scrollbarOpacity"),
         modalOpacity: SettingsRegistry.defaultOf("modalOpacity"),
         accentOpacity: SettingsRegistry.defaultOf("accentOpacity"),
         backgroundAwareFontColorEnabled: false,
