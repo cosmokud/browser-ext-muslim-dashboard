@@ -4299,14 +4299,12 @@ textarea.notes-editor:focus {
 
 /* Current (in-progress) prayer: subtle emphasis, not a full highlight */
 .prayer-item.current {
-  background: color-mix(
-    in srgb,
-    var(--theme-highlight-light-subtle-bg) 70%,
-    transparent
-  );
-  border-color: color-mix(in srgb, var(--theme-highlight-border) 40%, transparent);
-  box-shadow: inset 3px 0 0 0
-    color-mix(in srgb, var(--accent-gold) 70%, transparent);
+  background: var(--glass-bg);
+  border-color: var(--accent-gold);
+  box-shadow:
+    inset 3px 0 0 0 var(--accent-gold),
+    0 0 0 1px color-mix(in srgb, var(--accent-gold) 55%, transparent),
+    0 0 14px 2px color-mix(in srgb, var(--accent-gold) 45%, transparent);
 }
 
 .prayer-item.current .prayer-name {

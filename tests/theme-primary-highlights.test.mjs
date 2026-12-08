@@ -294,6 +294,18 @@ const SELECTED_RULES = [
   }],
 ];
 
+test("the next-prayer state glows in the secondary accent instead of a dimmed highlight", () => {
+  const current = ruleFor(".prayer-item.current");
+  assert.ok(current, "no .prayer-item.current rule");
+  assert.equal(current.style.getPropertyValue("background"), "var(--glass-bg)",
+    "the next prayer rests on the item glass, not a faded highlight");
+  assert.equal(current.style.getPropertyValue("border-color"), "var(--accent-gold)");
+  const shadow = collapse(current.style.getPropertyValue("box-shadow"));
+  assert.match(shadow, /var\(--accent-gold\)/, "glow reads the secondary accent");
+  assert.doesNotMatch(shadow, /theme-highlight/, "glow must not be a dimmed primary highlight");
+  assert.match(shadow, /0\s+0\s+14px/, "outer glow is present");
+});
+
 test("every primary surface reads the theme highlight variables", () => {
   for (const [selector, declarations] of [...STABLE_RULES, ...HOVER_RULES, ...SELECTED_RULES]) {
     assertRule(selector, declarations);
