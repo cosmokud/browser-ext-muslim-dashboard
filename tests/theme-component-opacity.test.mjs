@@ -293,6 +293,8 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
   assert.match(css, /--scrollbar-thumb:[^;]*var\(--scrollbar-opacity-factor\)/, "scrollbar thumb follows Scrollbar Opacity only");
   assert.match(css, /--scrollbar-thumb-hover:[^;]*var\(--scrollbar-opacity-factor\)/);
   assert.doesNotMatch(css, /--scrollbar-thumb:[^;]*var\(--item-opacity-factor\)/);
+  assert.match(css, /--scrollbar-track:[^;]*var\(--scrollbar-opacity-factor\)/, "scrollbar track follows Scrollbar Opacity too");
+  assert.match(css, /--scrollbar-track-strong:[^;]*var\(--scrollbar-opacity-factor\)/);
 
   assertRule('[data-theme-mode="light"]', {
     "--surface-tint-rgb": "15, 23, 42",

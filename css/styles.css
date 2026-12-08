@@ -334,16 +334,20 @@
   /* Scrollbar theme */
   --scrollbar-size: 10px;
   --scrollbar-size-thin: 8px;
+  /* Shared by the track and the thumb: driven by the Scrollbar Opacity slider */
+  --scrollbar-opacity-factor: 1;
   --scrollbar-track: rgba(255, 255, 255, 0.08);
-  --scrollbar-track: color-mix(in srgb, var(--glass-bg) 68%, transparent 32%);
+  --scrollbar-track: color-mix(
+    in srgb,
+    var(--glass-bg) calc(68% * var(--scrollbar-opacity-factor)),
+    transparent
+  );
   --scrollbar-track-strong: rgba(255, 255, 255, 0.14);
   --scrollbar-track-strong: color-mix(
     in srgb,
-    var(--glass-bg-hover) 76%,
-    transparent 24%
+    var(--glass-bg-hover) calc(76% * var(--scrollbar-opacity-factor)),
+    transparent
   );
-  /* Thumb opacity comes from the Scrollbar Opacity slider only */
-  --scrollbar-opacity-factor: 1;
   --scrollbar-thumb: rgba(
     var(--primary-light-rgb),
     var(--scrollbar-opacity-factor)
@@ -465,11 +469,15 @@ html:not([data-glass-enabled="false"]) .floating-card:not([data-glass-enabled]),
     var(--color-danger) 16%,
     var(--action-btn-bg) 84%
   );
-  --scrollbar-track: color-mix(in srgb, var(--glass-bg) 68%, transparent 32%);
+  --scrollbar-track: color-mix(
+    in srgb,
+    var(--glass-bg) calc(68% * var(--scrollbar-opacity-factor)),
+    transparent
+  );
   --scrollbar-track-strong: color-mix(
     in srgb,
-    var(--glass-bg-hover) 76%,
-    transparent 24%
+    var(--glass-bg-hover) calc(76% * var(--scrollbar-opacity-factor)),
+    transparent
   );
 }
 
