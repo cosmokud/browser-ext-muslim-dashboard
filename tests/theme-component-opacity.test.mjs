@@ -648,6 +648,30 @@ test("portaled surfaces read the root component opacity highlights and resting s
   }
 });
 
+test("the rich-text toolbar follows the item/hover/popover conventions like every other card widget", () => {
+  // The toolbar box is an item: it reads the inset token (Item Opacity).
+  assertRule(".notes-toolbar.ql-toolbar.ql-snow", {
+    background: "var(--surface-inset)",
+    border: "1px solid var(--glass-border)",
+  });
+  // Its buttons have no resting surface, matching .notes-tool-btn.
+  assertRule(".notes-tool-btn", { background: "transparent", border: "1px solid transparent" });
+  // Hover/active go through the theme highlight tokens, not Quill's #06c.
+  const quillHover = ruleFor(
+    ".notes-toolbar.ql-toolbar.ql-snow button:hover, .notes-toolbar.ql-toolbar.ql-snow button:focus, .notes-toolbar.ql-toolbar.ql-snow button.ql-active, .notes-toolbar.ql-toolbar.ql-snow .ql-picker-label:hover, .notes-toolbar.ql-toolbar.ql-snow .ql-picker-label:focus, .notes-toolbar.ql-toolbar.ql-snow .ql-picker-label.ql-active",
+  );
+  assert.ok(quillHover, "no Quill hover override rule");
+  assert.equal(quillHover.style.getPropertyValue("color"), "var(--accent-gold-light)");
+  // Popovers are overlays: they read the modal surface like every other dropdown.
+  const picker = ruleFor(".notes-toolbar.ql-toolbar.ql-snow .ql-picker-options");
+  assert.equal(picker.style.getPropertyValue("background"), "var(--modal-surface-bg)");
+  assert.equal(
+    ruleFor(".sticky-note-dropdown").style.getPropertyValue("background"),
+    picker.style.getPropertyValue("background"),
+    "Quill picker and sticky-note dropdown share one popover background",
+  );
+});
+
 test("resting containers moved off highlights follow --surface-inset and --surface-control", () => {
   assertRule(".weather-main", { background: "var(--glass-bg)" });
   assertRule(".weather-details", { background: "var(--glass-bg)" });
