@@ -342,20 +342,10 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb fill follows Item Opacity and fades toward a faint primary tint (never fully
-     invisible). Chrome paints scrollbar parts as bitmaps, so box-shadow/filter are ignored;
-     visibility comes from the color itself. */
-  --scrollbar-thumb: color-mix(
-    in srgb,
-    var(--primary-light) calc(var(--item-opacity-factor) * 100%),
-    rgba(var(--primary-light-rgb), 0.45)
-  );
-  --scrollbar-thumb-hover: color-mix(
-    in srgb,
-    var(--primary-color) calc(var(--item-opacity-factor) * 100%),
-    rgba(var(--primary-rgb), 0.65)
-  );
-  --scrollbar-thumb-border: var(--scrollbar-thumb);
+  /* Thumb fill follows Item Opacity: fully transparent at 0%. Chrome paints scrollbar
+     parts as bitmaps, so box-shadow/filter are ignored; only the color matters. */
+  --scrollbar-thumb: rgba(var(--primary-light-rgb), var(--item-opacity-factor));
+  --scrollbar-thumb-hover: rgba(var(--primary-rgb), var(--item-opacity-factor));
 }
 
 [data-theme-mode="light"] {
