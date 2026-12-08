@@ -342,11 +342,20 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb fill follows Item Opacity (transparent at 0%); the thin primary border
-     below keeps it visible, mirroring the range-slider thumbs. */
-  --scrollbar-thumb: rgba(var(--primary-light-rgb), var(--item-opacity-factor));
-  --scrollbar-thumb-hover: rgba(var(--primary-rgb), var(--item-opacity-factor));
-  --scrollbar-thumb-border: rgba(var(--primary-light-rgb), 0.86);
+  /* Thumb fill follows Item Opacity and fades toward a faint primary tint (never fully
+     invisible). Chrome paints scrollbar parts as bitmaps, so box-shadow/filter are ignored;
+     visibility comes from the color itself. */
+  --scrollbar-thumb: color-mix(
+    in srgb,
+    var(--primary-light) calc(var(--item-opacity-factor) * 100%),
+    rgba(var(--primary-light-rgb), 0.45)
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--primary-color) calc(var(--item-opacity-factor) * 100%),
+    rgba(var(--primary-rgb), 0.65)
+  );
+  --scrollbar-thumb-border: var(--scrollbar-thumb);
 }
 
 [data-theme-mode="light"] {
@@ -521,6 +530,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.6;
+  /* Root scrollbar: overlay mode honors only scrollbar-color, not ::-webkit-* */
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 body.viewport-auto-zoom {
@@ -630,7 +641,7 @@ html[data-highest-visual-fidelity="false"]:not([data-performance-mode="true"])
 /* App-wide theme-aware scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb-border) var(--scrollbar-track);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
 *::-webkit-scrollbar {
@@ -646,9 +657,8 @@ html[data-highest-visual-fidelity="false"]:not([data-performance-mode="true"])
 *::-webkit-scrollbar-thumb {
   background: var(--scrollbar-thumb);
   border-radius: 999px;
-  border: 2px solid var(--scrollbar-thumb-border);
+  border: 2px solid transparent;
   background-clip: padding-box;
-  box-shadow: var(--accent-surface-shadow);
   min-height: 24px;
 }
 
