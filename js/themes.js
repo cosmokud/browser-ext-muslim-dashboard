@@ -1343,11 +1343,17 @@ class ThemeManager {
         opacityRule: "accentOpacity",
       });
 
+    const itemSurfaceTokens = ThemeTokens.resolveSurfaceTokens(colors, {
+      glassEnabled: true,
+      opacity: this._itemOpacity,
+      mode: this._currentMode,
+      opacityRule: "itemOpacity",
+    });
     ThemeTokens.applyComponentSurfaceTokens(
       root,
       surfaceTokens,
       resolvedHighlightTokens,
-      Number((this._itemOpacity / 100).toFixed(3)),
+      itemSurfaceTokens,
     );
   }
 

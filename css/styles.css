@@ -296,6 +296,9 @@
   --component-glass-bg: var(--glass-bg);
   --component-glass-bg-hover: var(--glass-bg-hover);
   --component-glass-border: var(--glass-border);
+  --item-glass-bg: var(--glass-bg);
+  --item-glass-bg-hover: var(--glass-bg-hover);
+  --item-glass-border: var(--glass-border);
   --component-glass-bg-subtle: var(--glass-bg-subtle);
   --component-highlight-bg-hover: var(--theme-highlight-bg-hover);
   --component-highlight-active-bg: var(--theme-highlight-active-bg);
@@ -459,6 +462,38 @@ html:not([data-glass-enabled="false"]) .floating-card:not([data-glass-enabled]),
     in srgb,
     var(--glass-bg-hover) 76%,
     transparent 24%
+  );
+}
+
+/* Card Item Scope: everything nested inside a dashboard panel reads Item Opacity.
+   Custom properties inherit, so setting them on every descendant rebinds the
+   ~300 item rules (chips, inputs, badges, header buttons, sub-panels) at once
+   while the panel element itself keeps Component Opacity. */
+html:not([data-glass-enabled="false"])
+  :is(.main-container, #sidebarLeft, #sidebarRight, #momentModeLayout)
+  :is(
+    .card,
+    .header,
+    .pinned-apps-section,
+    .search-bar-section,
+    .quote-section,
+    .time-section,
+    #dateDisplay
+  ):not([data-glass-enabled])
+  *,
+html:not([data-glass-enabled="false"])
+  .floating-card:not([data-glass-enabled])
+  * {
+  --glass-bg: var(--item-glass-bg);
+  --glass-bg-hover: var(--item-glass-bg-hover);
+  --glass-bg-subtle: var(--surface-inset);
+  --glass-border: var(--item-glass-border);
+  --action-btn-border-color: var(--item-glass-border);
+  --action-btn-bg: color-mix(in srgb, var(--item-glass-bg) 92%, transparent 8%);
+  --action-btn-danger-border: color-mix(
+    in srgb,
+    var(--color-danger) 38%,
+    var(--item-glass-border) 62%
   );
 }
 

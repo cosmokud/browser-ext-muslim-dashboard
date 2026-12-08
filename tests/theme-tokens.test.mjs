@@ -398,12 +398,18 @@ test("resolveHighlightTokens, applySurfaceTokens, and clearSurfaceTokens stay sy
     "clearSurfaceTokens should remove every surface, accent, and highlight var",
   );
 
-  tokens.applyComponentSurfaceTokens(fakeEl, surface, defaultAccent, 1);
+  tokens.applyComponentSurfaceTokens(fakeEl, surface, defaultAccent, {
+    opacityRatio: 0.4,
+    glassBg: "rgba(255, 255, 255, 0.05)",
+    glassBgHover: "rgba(255, 255, 255, 0.07)",
+    glassBorder: "rgba(255, 255, 255, 0.08)",
+  });
   for (const name of tokens.COMPONENT_SURFACE_CSS_VARS) {
     assert.ok(props.has(name), `applyComponentSurfaceTokens should write ${name}`);
   }
   assert.equal(props.get("--component-opacity-factor"), "0.5");
-  assert.equal(props.get("--item-opacity-factor"), "1");
+  assert.equal(props.get("--item-opacity-factor"), "0.4");
+  assert.equal(props.get("--item-glass-bg"), "rgba(255, 255, 255, 0.05)");
   assert.equal(props.get("--component-blur-factor"), "1");
   tokens.clearComponentSurfaceTokens(fakeEl);
   assert.equal(props.size, 0, "clearComponentSurfaceTokens should remove every component var");

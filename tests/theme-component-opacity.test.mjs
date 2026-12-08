@@ -177,6 +177,17 @@ test("itemOpacity drives --item-opacity-factor independently of componentOpacity
   assert.equal(root.style.getPropertyValue("--item-opacity-factor"), "0.4");
   assert.equal(themes.getItemOpacity(), 40);
 
+  // Nested item glass tokens follow itemOpacity, not componentOpacity.
+  const itemBg = root.style.getPropertyValue("--item-glass-bg");
+  assert.equal(itemBg, "rgba(26, 95, 74, 0.4)", "item glass is scaled by 40%, not 0%");
+  assert.notEqual(
+    itemBg,
+    root.style.getPropertyValue("--component-glass-bg"),
+    "component glass is at 0% while item glass stays visible",
+  );
+  assert.ok(root.style.getPropertyValue("--item-glass-border").length > 0);
+  assert.ok(root.style.getPropertyValue("--item-glass-bg-hover").length > 0);
+
   // Clamped to the 0..100 rule.
   themes.setItemOpacity(240);
   assert.equal(themes.getItemOpacity(), 100);
@@ -370,6 +381,42 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
     localDerivationRule.style.getPropertyValue("--surface-scrim"),
     /var\(--surface-opacity\)/,
     "the card scrim stays on Component Opacity",
+  );
+
+  // Card Item Scope: every descendant of a dashboard panel rebinds the glass
+  // tokens to the Item Opacity copies, so chip/input/button rules follow it.
+  const itemScopeRule = stylesheetRules().find(
+    (rule) =>
+      rule.selectorText &&
+      rule.style.getPropertyValue("--glass-bg").trim() === "var(--item-glass-bg)",
+  );
+  assert.ok(itemScopeRule, "missing Card Item Scope CSS rule");
+  const itemScopeSelector = collapse(itemScopeRule.selectorText);
+  for (const needle of [
+    ".main-container",
+    "#sidebarLeft",
+    "#sidebarRight",
+    "#momentModeLayout",
+    ".floating-card",
+    ":not([data-glass-enabled])",
+    'html:not([data-glass-enabled="false"])',
+  ]) {
+    assert.ok(
+      itemScopeSelector.includes(needle),
+      `Card Item Scope must cover ${needle}`,
+    );
+  }
+  assert.ok(
+    /\.card[^\]]*\)[^,]*\*/.test(itemScopeSelector),
+    "Card Item Scope targets descendants of the panel, not the panel itself",
+  );
+  assert.equal(
+    collapse(itemScopeRule.style.getPropertyValue("--glass-border")),
+    "var(--item-glass-border)",
+  );
+  assert.equal(
+    itemScopeRule.style.getPropertyValue("--action-btn-bg").replace(/\s+/g, " ").replace(/,\s*/g, ", ").trim(),
+    "color-mix(in srgb, var(--item-glass-bg) 92%, transparent 8%)",
   );
 });
 
