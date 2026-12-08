@@ -179,7 +179,8 @@ test("itemOpacity drives --item-opacity-factor independently of componentOpacity
 
   // Nested item glass tokens follow itemOpacity, not componentOpacity.
   const itemBg = root.style.getPropertyValue("--item-glass-bg");
-  assert.equal(itemBg, "rgba(26, 95, 74, 0.4)", "item glass is scaled by 40%, not 0%");
+  // 40% item opacity x 0.5 resting scale = 0.2, matching the card at its default.
+  assert.equal(itemBg, "rgba(26, 95, 74, 0.2)", "item glass is scaled by 40% x 0.5, not 0%");
   assert.notEqual(
     itemBg,
     root.style.getPropertyValue("--component-glass-bg"),
@@ -454,8 +455,8 @@ test("all 6 reported opaque widget selectors read surface-opacity and surface-bl
   assert.match(searchInput.style.getPropertyValue("background"), /var\(--item-opacity-factor\)/);
   assert.match(searchInput.style.getPropertyValue("border"), /var\(--item-opacity-factor\)/);
   assertRule(".todo-input", {
-    background: "var(--surface-control)",
-    border: "1px solid var(--surface-border)",
+    background: "var(--glass-bg)",
+    border: "1px solid var(--glass-border)",
   });
 
   // 3. Search bar buttons
@@ -467,7 +468,7 @@ test("all 6 reported opaque widget selectors read surface-opacity and surface-bl
   // 4. Flashcard flip/study card
   const flashcard = ruleFor(".flashcard-flip-card");
   assert.ok(flashcard, "no .flashcard-flip-card rule");
-  assert.equal(collapse(flashcard.style.getPropertyValue("background")), "var(--surface-inset)");
+  assert.equal(collapse(flashcard.style.getPropertyValue("background")), "var(--glass-bg)");
   assert.equal(
     collapse(flashcard.style.getPropertyValue("border-color")),
     "var(--surface-border-subtle)",
@@ -651,7 +652,7 @@ test("portaled surfaces read the root component opacity highlights and resting s
 test("the rich-text toolbar follows the item/hover/popover conventions like every other card widget", () => {
   // The toolbar box is an item: it reads the inset token (Item Opacity).
   assertRule(".notes-toolbar.ql-toolbar.ql-snow", {
-    background: "var(--surface-inset)",
+    background: "var(--glass-bg)",
     border: "1px solid var(--glass-border)",
   });
   // Its buttons have no resting surface, matching .notes-tool-btn.
@@ -676,12 +677,12 @@ test("resting containers moved off highlights follow --surface-inset and --surfa
   assertRule(".weather-main", { background: "var(--glass-bg)" });
   assertRule(".weather-details", { background: "var(--glass-bg)" });
   assertRule(".notes-toolbar.ql-toolbar.ql-snow", {
-    background: "var(--surface-inset)",
+    background: "var(--glass-bg)",
     border: "1px solid var(--glass-border)",
   });
   assertRule(".next-prayer", {
-    background: "var(--surface-inset)",
-    border: "1px solid var(--surface-border)",
+    background: "var(--glass-bg)",
+    border: "1px solid var(--glass-border)",
     color: "var(--text-primary)",
   });
   assertRule(".pocket-quran-surah-item", {

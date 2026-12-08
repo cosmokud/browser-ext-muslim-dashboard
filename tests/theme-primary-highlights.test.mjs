@@ -279,8 +279,8 @@ const SELECTED_RULES = [
   [".prayer-item.active", ACTIVE],
   ['.flashcard-auto-toggle-btn:is(:active, [data-paused="true"], [aria-pressed="true"])', ACTIVE],
   [".next-prayer", {
-    background: "var(--surface-inset)",
-    border: "1px solid var(--surface-border)",
+    background: "var(--glass-bg)",
+    border: "1px solid var(--glass-border)",
     color: "var(--text-primary)",
   }],
   [".weather-forecast-day.selected", {
@@ -290,7 +290,7 @@ const SELECTED_RULES = [
   }],
   [".notes-toolbar.ql-toolbar.ql-snow", {
     border: "1px solid var(--glass-border)",
-    background: "var(--surface-inset)",
+    background: "var(--glass-bg)",
   }],
 ];
 
@@ -361,12 +361,12 @@ test("all 8 reported elements use unified --surface-inset or --accent-surface-*/
 
   // 6 & 7. Resting containers: .next-prayer & .notes-toolbar.ql-toolbar.ql-snow
   assertRule(".next-prayer", {
-    background: "var(--surface-inset)",
-    border: "1px solid var(--surface-border)",
+    background: "var(--glass-bg)",
+    border: "1px solid var(--glass-border)",
     color: "var(--text-primary)",
   });
   assertRule(".notes-toolbar.ql-toolbar.ql-snow", {
-    background: "var(--surface-inset)",
+    background: "var(--glass-bg)",
     border: "1px solid var(--glass-border)",
   });
 

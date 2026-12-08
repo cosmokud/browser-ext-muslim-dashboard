@@ -3101,8 +3101,8 @@ body.grid-edit-mode .sidebar-zone .sidebar-slot .grid-draggable:active {
 
 .notes-toolbar.ql-toolbar.ql-snow {
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-inset);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--glass-bg);
   margin-bottom: var(--spacing-sm);
   position: relative;
   overflow: visible;
@@ -4329,8 +4329,8 @@ textarea.notes-editor:focus {
   margin-top: 0;
   margin-bottom: var(--spacing-lg);
   padding: var(--spacing-md);
-  background: var(--surface-inset);
-  border: 1px solid var(--surface-border);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
@@ -4528,8 +4528,8 @@ textarea.notes-editor:focus {
 .todo-input {
   flex: 1;
   padding: var(--spacing-md);
-  background: var(--surface-control);
-  border: 1px solid var(--surface-border);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 1rem;
@@ -10200,7 +10200,7 @@ html[data-theme-mode="light"]
   max-height: 100%; /* don't overflow the scene */
   align-self: center;
   border-radius: var(--radius-lg);
-  background: var(--surface-inset);
+  background: var(--glass-bg);
   border-width: 1px;
   border-style: solid;
   border-color: var(--surface-border-subtle);
@@ -12686,7 +12686,7 @@ body.sticky-note-resizing {
   text-align: center;
   padding: var(--spacing-sm) var(--spacing-md);
   border-top: 1px solid var(--surface-border-subtle);
-  background: var(--surface-inset);
+  background: var(--glass-bg);
   border-radius: var(--radius-md);
 }
 
@@ -13513,7 +13513,7 @@ body:not(.sidebar-mode)
 
 .weather-chart-tab {
   border: 1px solid var(--surface-border-subtle);
-  background: var(--surface-control);
+  background: var(--glass-bg);
   color: var(--text-secondary);
   border-radius: var(--radius-xl);
   padding: 6px 10px;

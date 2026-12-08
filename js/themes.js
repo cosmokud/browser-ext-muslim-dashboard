@@ -1348,6 +1348,7 @@ class ThemeManager {
       opacity: this._itemOpacity,
       mode: this._currentMode,
       opacityRule: "itemOpacity",
+      alphaScale: 0.5,
     });
     ThemeTokens.applyComponentSurfaceTokens(
       root,

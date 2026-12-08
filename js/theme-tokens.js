@@ -337,6 +337,7 @@ class ThemeTokens {
       opacity,
       mode = "dark",
       opacityRule = "glassOpacity",
+      alphaScale = 1,
     } = {},
   ) {
     const normalizedMode = mode === "light" ? "light" : "dark";
@@ -349,14 +350,17 @@ class ThemeTokens {
       const opacityRatio = Number((coerced / 100).toFixed(3));
       const blurFactor = opacityRatio > 0 ? 1 : 0;
       const alphas = ThemeTokens.glassAlphas(coerced);
-      const glassBg = ThemeTokens.setColorAlpha(colors?.glassBg, alphas.bg);
+      // Item surfaces rest at the card's default strength (alphaScale), not
+      // fully opaque, so a resting input never reads as a solid accent box.
+      const scale = (alpha) => Number((alpha * alphaScale).toFixed(3));
+      const glassBg = ThemeTokens.setColorAlpha(colors?.glassBg, scale(alphas.bg));
       const glassBgHover = ThemeTokens.setColorAlpha(
         colors?.glassBgHover,
-        alphas.hover,
+        scale(alphas.hover),
       );
       const glassBorder = ThemeTokens.setColorAlpha(
         colors?.glassBorder,
-        alphas.border,
+        scale(alphas.border),
       );
       const glassBgSubtle = `rgba(${surfaceTintRgb}, ${Number(
         (0.06 * opacityRatio).toFixed(3),
