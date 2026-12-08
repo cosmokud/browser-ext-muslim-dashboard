@@ -309,6 +309,9 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
     "#sidebarRight",
     "#momentModeLayout",
     ".floating-card",
+    ".pinned-apps-grid",
+    ".search-bar-shell",
+    ".quote-container",
     ":not([data-glass-enabled])",
     'html:not([data-glass-enabled="false"])',
   ]) {
@@ -317,6 +320,10 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
       `Dashboard Surface Scope must cover ${needle}`,
     );
   }
+  assert.ok(
+    !/\.pinned-apps-section|\.search-bar-section|\.quote-section/.test(scopeSelector),
+    "panels are the surface elements (.pinned-apps-grid, .search-bar-shell, .quote-container), not their wrapper sections",
+  );
   assert.equal(
     collapse(scopeRule.style.getPropertyValue("--surface-blur-factor")),
     "var(--component-blur-factor)",
@@ -343,6 +350,9 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
     "#sidebarRight",
     "#momentModeLayout",
     ".floating-card",
+    ".pinned-apps-grid",
+    ".search-bar-shell",
+    ".quote-container",
     "[data-glass-enabled]",
   ]) {
     assert.ok(localSel.includes(needle), `Local Tiered Derivation must cover ${needle}`);
@@ -398,6 +408,9 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
     "#sidebarRight",
     "#momentModeLayout",
     ".floating-card",
+    ".pinned-apps-grid",
+    ".search-bar-shell",
+    ".quote-container",
     ":not([data-glass-enabled])",
     'html:not([data-glass-enabled="false"])',
   ]) {
@@ -636,6 +649,8 @@ test("portaled surfaces read the root component opacity highlights and resting s
 });
 
 test("resting containers moved off highlights follow --surface-inset and --surface-control", () => {
+  assertRule(".weather-main", { background: "var(--glass-bg)" });
+  assertRule(".weather-details", { background: "var(--glass-bg)" });
   assertRule(".notes-toolbar.ql-toolbar.ql-snow", {
     background: "var(--surface-inset)",
     border: "1px solid var(--glass-border)",

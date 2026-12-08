@@ -379,9 +379,9 @@ html:not([data-glass-enabled="false"])
   :is(
     .card,
     .header,
-    .pinned-apps-section,
-    .search-bar-section,
-    .quote-section,
+    .pinned-apps-grid,
+    .search-bar-shell,
+    .quote-container,
     .time-section,
     #dateDisplay
   ):not([data-glass-enabled]),
@@ -407,9 +407,9 @@ html:not([data-glass-enabled="false"])
   :is(
     .card,
     .header,
-    .pinned-apps-section,
-    .search-bar-section,
-    .quote-section,
+    .pinned-apps-grid,
+    .search-bar-shell,
+    .quote-container,
     .time-section,
     #dateDisplay
   ):not([data-glass-enabled]),
@@ -474,9 +474,9 @@ html:not([data-glass-enabled="false"])
   :is(
     .card,
     .header,
-    .pinned-apps-section,
-    .search-bar-section,
-    .quote-section,
+    .pinned-apps-grid,
+    .search-bar-shell,
+    .quote-container,
     .time-section,
     #dateDisplay
   ):not([data-glass-enabled])
@@ -13091,6 +13091,9 @@ body.sticky-note-resizing {
   width: 100%;
   max-width: 100%;
   text-align: center;
+  padding: var(--spacing-md) var(--spacing-xl);
+  background: var(--glass-bg);
+  border-radius: var(--radius-md);
 }
 
 .weather-icon {
