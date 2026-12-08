@@ -17577,12 +17577,23 @@ body.sidebar-mode .sidebar-zone .weather-chart {
   cursor: pointer;
 }
 
+/* Track/thumb outlines avoid --accent-opacity so the slider stays visible at 0% accent. */
+.pq-volume-slider {
+  --jump-progress: 100%;
+}
+
 .pq-volume-slider::-webkit-slider-runnable-track {
-  height: 4px;
+  height: 6px;
   border-radius: var(--radius-full);
-  border: none;
-  background: var(--surface-inset);
-  box-shadow: none;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(
+    90deg,
+    rgba(var(--primary-light-rgb), var(--accent-opacity)) 0%,
+    rgba(var(--accent-gold-rgb), var(--accent-opacity)) var(--jump-progress),
+    var(--surface-inset) var(--jump-progress),
+    var(--surface-inset) 100%
+  );
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
 }
 
 .pq-volume-slider::-webkit-slider-thumb {
@@ -17590,10 +17601,11 @@ body.sidebar-mode .sidebar-zone .weather-chart {
   -webkit-appearance: none;
   width: 14px;
   height: 14px;
-  margin-top: -5px;
+  margin-top: -4px;
   border-radius: var(--radius-full);
   background: rgba(var(--primary-rgb), var(--accent-opacity));
   border: 2px solid var(--accent-surface-border);
+  box-shadow: var(--accent-surface-shadow);
   cursor: pointer;
   transition: transform var(--transition-fast);
 }
@@ -17608,19 +17620,21 @@ body.sidebar-mode .sidebar-zone .weather-chart {
   border-radius: var(--radius-full);
   background: rgba(var(--primary-rgb), var(--accent-opacity));
   border: 2px solid var(--accent-surface-border);
+  box-shadow: var(--accent-surface-shadow);
   cursor: pointer;
 }
 
 .pq-volume-slider::-moz-range-track {
-  height: 4px;
+  height: 6px;
   border-radius: var(--radius-full);
-  border: none;
+  border: 1px solid var(--glass-border);
   background: var(--surface-inset);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.26);
 }
 
 .pq-volume-slider::-moz-range-progress {
-  height: 4px;
   border-radius: var(--radius-full);
+  border: 1px solid var(--accent-surface-border);
   background: linear-gradient(
     90deg,
     rgba(var(--primary-light-rgb), var(--accent-opacity)),
@@ -19653,9 +19667,9 @@ body.layout-edit-toggle-no-anim .middle-layout-resize-handle {
   max-width: 100% !important;
 }
 
-/* Default Pocket Quran sizing: make it 95% of the viewport height by default */
+/* Default Pocket Quran sizing: size to content, capped at 95% of the viewport height */
 #pocketQuranCard {
-  height: 95vh;
+  height: auto;
   max-height: 95vh;
   display: flex;
   flex-direction: column;

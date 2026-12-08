@@ -3718,6 +3718,7 @@ document.addEventListener("DOMContentLoaded", () => {
       popupPqVolumeSlider.value = String(
         Math.round(clampNumber(pocketQuranState.volume, 0, 1, 1) * 100),
       );
+      updatePopupRangeProgress(popupPqVolumeSlider);
     }
 
     popupPqLoopAyahBtn?.classList.toggle(
@@ -6073,6 +6074,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     popupPqVolumeSlider?.addEventListener("input", () => {
+      updatePopupRangeProgress(popupPqVolumeSlider);
       const volume = clampNumber(
         parseInt(popupPqVolumeSlider.value, 10) / 100,
         0,

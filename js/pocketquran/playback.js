@@ -437,6 +437,11 @@
     if (this._audioElement) {
       this._audioElement.volume = this._volume;
     }
+    const slider = this._headerControlsBox?.querySelector(".pq-volume-slider");
+    if (slider) {
+      slider.value = String(Math.round(this._volume * 100));
+      slider.style.setProperty("--jump-progress", `${this._volume * 100}%`);
+    }
     this.persistPocketQuranSettings({ reciterVolume: this._volume });
   }
 
