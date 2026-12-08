@@ -342,16 +342,16 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb alpha tracks Item Opacity so scrollbars fade with the other controls */
+  /* Thumb fades with Item Opacity but keeps a faint outline so it never fully disappears */
   --scrollbar-thumb: color-mix(
     in srgb,
     var(--primary-light) calc(var(--item-opacity-factor) * 100%),
-    transparent
+    var(--glass-border)
   );
   --scrollbar-thumb-hover: color-mix(
     in srgb,
     var(--primary-color) calc(var(--item-opacity-factor) * 100%),
-    transparent
+    var(--glass-border)
   );
 }
 
