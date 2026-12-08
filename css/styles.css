@@ -4302,8 +4302,7 @@ textarea.notes-editor:focus {
   background: var(--glass-bg);
   border-color: var(--accent-gold);
   box-shadow:
-    inset 3px 0 0 0 var(--accent-gold),
-    0 0 0 1px color-mix(in srgb, var(--accent-gold) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--accent-gold) 70%, transparent),
     0 0 14px 2px color-mix(in srgb, var(--accent-gold) 45%, transparent);
 }
 
