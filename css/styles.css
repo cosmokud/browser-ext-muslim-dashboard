@@ -12851,6 +12851,14 @@ body.sticky-note-resizing {
   background: var(--surface-inset);
   border: 1px solid var(--surface-border-subtle);
   animation: fastingBarIn 420ms ease both;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fasting-bar:hover {
+  background: var(--theme-highlight-bg-hover);
+  border-color: var(--theme-highlight-border);
+  color: var(--on-primary-text);
+  box-shadow: var(--theme-highlight-shadow);
 }
 
 @keyframes fastingBarIn {

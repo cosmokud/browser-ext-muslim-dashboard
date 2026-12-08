@@ -261,6 +261,7 @@ const HOVER_RULES = [
   [".todo-item:hover", HOVER],
   [".notes-list-item:hover", HOVER],
   [".prayer-item:hover", HOVER],
+  [".fasting-bar:hover", HOVER],
   [".flashcard-nav:hover", HOVER],
   [".calendar-nav-btn:hover", HOVER],
   [".pocket-quran-size-step-btn:hover", HOVER],
