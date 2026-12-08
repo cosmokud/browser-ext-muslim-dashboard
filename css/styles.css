@@ -12884,8 +12884,8 @@ body.sticky-note-resizing {
 .fasting-bar {
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
-  background: var(--surface-inset);
-  border: 1px solid var(--surface-border-subtle);
+  background: var(--glass-bg);
+  border: 1px solid transparent;
   animation: fastingBarIn 420ms ease both;
   transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }

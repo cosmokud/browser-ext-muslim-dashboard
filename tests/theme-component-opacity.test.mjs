@@ -435,11 +435,16 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
 });
 
 test("all 6 reported opaque widget selectors read surface-opacity and surface-blur-factor tokens", () => {
-  // 1. Fasting bar + badge + track
+  // 1. Fasting bar is an item like .prayer-item; its badge and track are controls inside it.
   assertRule(".fasting-bar", {
-    background: "var(--surface-inset)",
-    border: "1px solid var(--surface-border-subtle)",
+    background: "var(--glass-bg)",
+    border: "1px solid transparent",
   });
+  assert.equal(
+    ruleFor(".fasting-bar").style.getPropertyValue("background"),
+    ruleFor(".prayer-item").style.getPropertyValue("background"),
+    "fasting bar and prayer item share the item glass tier",
+  );
   assertRule(".fasting-bar__badge", {
     background: "var(--surface-inset)",
     border: "1px solid var(--surface-border-subtle)",
