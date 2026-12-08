@@ -342,8 +342,17 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  --scrollbar-thumb: var(--primary-light);
-  --scrollbar-thumb-hover: var(--primary-color);
+  /* Thumb alpha tracks Item Opacity so scrollbars fade with the other controls */
+  --scrollbar-thumb: color-mix(
+    in srgb,
+    var(--primary-light) calc(var(--item-opacity-factor) * 100%),
+    transparent
+  );
+  --scrollbar-thumb-hover: color-mix(
+    in srgb,
+    var(--primary-color) calc(var(--item-opacity-factor) * 100%),
+    transparent
+  );
 }
 
 [data-theme-mode="light"] {

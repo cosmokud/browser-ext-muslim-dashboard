@@ -6687,23 +6687,24 @@
 
             <div
               class="setting-group theme-blur-group"
-              id="themeGlassOpacityGroup"
+              id="themeAccentOpacityGroup"
             >
-              <label class="setting-label">Chrome &amp; Controls Opacity</label>
+              <label class="setting-label">Accent &amp; Active Opacity</label>
               <p class="setting-hint">
-                Scales glass transparency for modal inner controls, FAB menu,
-                toasts, and popup.
+                Scales opacity for primary buttons, active/selected states,
+                sliders, and toggles across all surfaces.
               </p>
               <div class="custom-width-slider">
                 <input
                   type="range"
-                  id="themeGlassOpacity"
+                  id="themeAccentOpacity"
                   min="0"
                   max="100"
-                  value="50"
+                  step="1"
+                  value="75"
                 />
-                <span class="custom-width-value" id="themeGlassOpacityValue"
-                  >50%</span
+                <span class="custom-width-value" id="themeAccentOpacityValue"
+                  >75%</span
                 >
               </div>
             </div>
@@ -6737,8 +6738,8 @@
             >
               <label class="setting-label">Item Opacity</label>
               <p class="setting-hint">
-                Controls the inputs, chips, badges, and bars inside main grid
-                cards, independently of Component Opacity.
+                Controls the inputs, chips, badges, scrollbars, and bars inside
+                main grid cards, independently of Component Opacity.
               </p>
               <div class="custom-width-slider">
                 <input
@@ -6750,6 +6751,29 @@
                 />
                 <span class="custom-width-value" id="themeItemOpacityValue"
                   >100%</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="setting-group theme-blur-group"
+              id="themeGlassOpacityGroup"
+            >
+              <label class="setting-label">Card Glass Opacity</label>
+              <p class="setting-hint">
+                Scales glass transparency for main grid cards and their
+                borders, independently of Component Opacity.
+              </p>
+              <div class="custom-width-slider">
+                <input
+                  type="range"
+                  id="themeGlassOpacity"
+                  min="0"
+                  max="100"
+                  value="50"
+                />
+                <span class="custom-width-value" id="themeGlassOpacityValue"
+                  >50%</span
                 >
               </div>
             </div>
@@ -6776,31 +6800,9 @@
               </div>
             </div>
 
-            <div
-              class="setting-group theme-blur-group"
-              id="themeAccentOpacityGroup"
-            >
-              <label class="setting-label">Accent &amp; Active Opacity</label>
-              <p class="setting-hint">
-                Scales opacity for primary buttons, active/selected states,
-                sliders, and toggles across all surfaces.
-              </p>
-              <div class="custom-width-slider">
-                <input
-                  type="range"
-                  id="themeAccentOpacity"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value="75"
-                />
-                <span class="custom-width-value" id="themeAccentOpacityValue"
-                  >75%</span
-                >
-              </div>
-            </div>
+            
 
-            <div class="setting-group">
+<div class="setting-group">
               <label class="setting-label">Color Theme</label>
               <p class="setting-hint">
                 Choose a color palette that suits your style. Each theme works

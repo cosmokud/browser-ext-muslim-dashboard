@@ -205,24 +205,24 @@ test("itemOpacity drives --item-opacity-factor independently of componentOpacity
   assert.equal(slider.max, "100");
 });
 
-test("accentOpacity slider UI, Chrome & Controls Opacity label, and 0%/75%/100% accent token scaling", () => {
+test("accentOpacity slider UI, Card Glass Opacity label, and 0%/75%/100% accent token scaling", () => {
   const { document, themes } = bootThemes();
   const root = document.documentElement;
 
-  const chromeGroup = document.getElementById("themeGlassOpacityGroup");
+  const glassGroup = document.getElementById("themeGlassOpacityGroup");
   assert.equal(
-    chromeGroup.querySelector(".setting-label").textContent.trim(),
-    "Chrome & Controls Opacity",
+    glassGroup.querySelector(".setting-label").textContent.trim(),
+    "Card Glass Opacity",
   );
   assert.match(
-    chromeGroup.querySelector(".setting-hint").textContent,
-    /modal inner controls,\s*FAB menu,\s*toasts,\s*and popup/i,
+    glassGroup.querySelector(".setting-hint").textContent,
+    /main grid cards and their\s*borders, independently of Component Opacity/i,
   );
 
   const accentGroup = document.getElementById("themeAccentOpacityGroup");
   assert.equal(
-    accentGroup.previousElementSibling,
-    document.getElementById("themeModalOpacityGroup"),
+    accentGroup.nextElementSibling,
+    document.getElementById("themeComponentOpacityGroup"),
   );
   assert.equal(
     accentGroup.querySelector(".setting-label").textContent.trim(),
@@ -288,6 +288,10 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
   assertRootDeclaration("--surface-tint-rgb", "255, 255, 255");
   assertRootDeclaration("--glass-bg-subtle", "var(--surface-inset)");
   assertRootDeclaration("--component-highlight-active-bg", "var(--theme-highlight-active-bg)");
+  // jsdom collapses color-mix(), so read the thumb tokens from the CSS text.
+  const css = fs.readFileSync(path.join(repoRoot, "css/styles.css"), "utf8");
+  assert.match(css, /--scrollbar-thumb:[^;]*var\(--item-opacity-factor\)/, "scrollbar thumb must fade with the Item Opacity slider");
+  assert.match(css, /--scrollbar-thumb-hover:[^;]*var\(--item-opacity-factor\)/);
 
   assertRule('[data-theme-mode="light"]', {
     "--surface-tint-rgb": "15, 23, 42",

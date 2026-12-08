@@ -41,23 +41,29 @@ function bootPage(theme = {}) {
   return { document, window, themes, saved };
 }
 
-test("the opacity groups run Component, Item, Modal in the Themes panel, at 0/100/97%", () => {
+test("the opacity groups run Component, Item, Card Glass, Modal in the Themes panel, at 0/100/50/97%", () => {
   const { document } = bootPage();
   const modalGroup = document.getElementById("themeModalOpacityGroup");
   const itemGroup = document.getElementById("themeItemOpacityGroup");
+  const glassGroup = document.getElementById("themeGlassOpacityGroup");
 
   assert.equal(
     itemGroup.previousElementSibling,
     document.getElementById("themeComponentOpacityGroup"),
   );
-  assert.equal(modalGroup.previousElementSibling, itemGroup);
+  assert.equal(glassGroup.previousElementSibling, itemGroup);
+  assert.equal(modalGroup.previousElementSibling, glassGroup);
+  assert.equal(
+    glassGroup.querySelector(".setting-label").textContent.trim(),
+    "Card Glass Opacity",
+  );
   assert.equal(
     itemGroup.querySelector(".setting-label").textContent.trim(),
     "Item Opacity",
   );
   assert.equal(
     itemGroup.querySelector(".setting-hint").textContent.replace(/\s+/g, " ").trim(),
-    "Controls the inputs, chips, badges, and bars inside main grid cards, independently of Component Opacity.",
+    "Controls the inputs, chips, badges, scrollbars, and bars inside main grid cards, independently of Component Opacity.",
   );
   assert.equal(document.getElementById("themeItemOpacity").value, "100");
   assert.equal(
