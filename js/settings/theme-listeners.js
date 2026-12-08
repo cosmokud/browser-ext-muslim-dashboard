@@ -54,6 +54,7 @@
       blurPower: SettingsRegistry.defaultOf("uiBlurPower"),
       glassOpacity: SettingsRegistry.defaultOf("glassOpacity"),
       componentOpacity: SettingsRegistry.defaultOf("componentOpacity"),
+      itemOpacity: SettingsRegistry.defaultOf("itemOpacity"),
       modalOpacity: SettingsRegistry.defaultOf("modalOpacity"),
       accentOpacity: SettingsRegistry.defaultOf("accentOpacity"),
     };
@@ -90,6 +91,12 @@
     const applyThemeComponentOpacity = (opacity) => {
       if (window.dashboard?.themes?.setMainGridComponentOpacity) {
         window.dashboard.themes.setMainGridComponentOpacity(opacity, false);
+      }
+    };
+
+    const applyThemeItemOpacity = (opacity) => {
+      if (window.dashboard?.themes?.setItemOpacity) {
+        window.dashboard.themes.setItemOpacity(opacity, false);
       }
     };
 
@@ -189,6 +196,39 @@
         const opacity = parseInt(this.themeComponentOpacity.value, 10);
         flushThemeSliderUpdate("componentOpacity", () =>
           applyThemeComponentOpacity(opacity),
+        );
+        this.scheduleAutoSave(120);
+      });
+    }
+
+    // Card-item opacity slider
+    if (this.themeItemOpacity) {
+      this.themeItemOpacity.addEventListener("input", () => {
+        this.updateThemeItemOpacityLabel();
+        const opacity = parseInt(this.themeItemOpacity.value, 10);
+
+        scheduleThemeSliderUpdate("itemOpacity", () =>
+          applyThemeItemOpacity(opacity),
+        );
+      });
+
+      this.themeItemOpacity.addEventListener("change", () => {
+        this.updateThemeItemOpacityLabel();
+        const opacity = parseInt(this.themeItemOpacity.value, 10);
+        flushThemeSliderUpdate("itemOpacity", () =>
+          applyThemeItemOpacity(opacity),
+        );
+      });
+
+      this.themeItemOpacity.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        this.themeItemOpacity.value = String(
+          themeSliderDefaults.itemOpacity,
+        );
+        this.updateThemeItemOpacityLabel();
+        const opacity = parseInt(this.themeItemOpacity.value, 10);
+        flushThemeSliderUpdate("itemOpacity", () =>
+          applyThemeItemOpacity(opacity),
         );
         this.scheduleAutoSave(120);
       });
@@ -465,6 +505,10 @@
       "componentOpacity",
       parseInt(this.themeComponentOpacity?.value, 10),
     );
+    const itemOpacity = SettingsRegistry.coerce(
+      "itemOpacity",
+      parseInt(this.themeItemOpacity?.value, 10),
+    );
     const modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
       parseInt(this.themeModalOpacity?.value, 10),
@@ -510,6 +554,7 @@
       glassEnabled: glassEnabled,
       glassOpacity: glassOpacity,
       componentOpacity: componentOpacity,
+      itemOpacity: itemOpacity,
       modalOpacity: modalOpacity,
       accentOpacity: accentOpacity,
       backgroundAwareFontColorEnabled: backgroundAwareFontColorEnabled,
@@ -562,6 +607,10 @@
         typeof themeManager.getMainGridComponentOpacity === "function"
           ? themeManager.getMainGridComponentOpacity()
           : null;
+      const currentItemOpacity =
+        typeof themeManager.getItemOpacity === "function"
+          ? themeManager.getItemOpacity()
+          : null;
       const currentModalOpacity =
         typeof themeManager.getModalOpacity === "function"
           ? themeManager.getModalOpacity()
@@ -601,6 +650,13 @@
         typeof themeManager.setMainGridComponentOpacity === "function"
       ) {
         themeManager.setMainGridComponentOpacity(componentOpacity, false);
+      }
+
+      if (
+        currentItemOpacity !== itemOpacity &&
+        typeof themeManager.setItemOpacity === "function"
+      ) {
+        themeManager.setItemOpacity(itemOpacity, false);
       }
 
       if (

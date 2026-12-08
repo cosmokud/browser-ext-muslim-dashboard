@@ -368,6 +368,10 @@ class SettingsManager extends BaseManager {
     this.themeComponentOpacityValue = document.getElementById(
       "themeComponentOpacityValue",
     );
+    this.themeItemOpacity = document.getElementById("themeItemOpacity");
+    this.themeItemOpacityValue = document.getElementById(
+      "themeItemOpacityValue",
+    );
     this.themeModalOpacity = document.getElementById("themeModalOpacity");
     this.themeModalOpacityValue = document.getElementById(
       "themeModalOpacityValue",

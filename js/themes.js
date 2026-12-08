@@ -687,6 +687,7 @@ class ThemeManager {
     this._glassOpacity = SettingsRegistry.defaultOf("glassOpacity");
     this._mainGridComponentOpacity =
       SettingsRegistry.defaultOf("componentOpacity");
+    this._itemOpacity = SettingsRegistry.defaultOf("itemOpacity");
     this._modalOpacity = SettingsRegistry.defaultOf("modalOpacity");
     this._accentOpacity = SettingsRegistry.defaultOf("accentOpacity");
     this._backgroundAwareFontColorEnabled = false;
@@ -834,6 +835,10 @@ class ThemeManager {
       "componentOpacity",
       themeSettings.componentOpacity,
     );
+    this._itemOpacity = SettingsRegistry.coerce(
+      "itemOpacity",
+      themeSettings.itemOpacity,
+    );
     this._modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
       themeSettings.modalOpacity,
@@ -902,6 +907,7 @@ class ThemeManager {
       glassEnabled: this._glassEnabled,
       glassOpacity: this._glassOpacity,
       componentOpacity: this._mainGridComponentOpacity,
+      itemOpacity: this._itemOpacity,
       modalOpacity: this._modalOpacity,
       accentOpacity: this._accentOpacity,
       backgroundAwareFontColorEnabled: this._backgroundAwareFontColorEnabled,
@@ -946,6 +952,13 @@ class ThemeManager {
    */
   getMainGridComponentOpacity() {
     return this._mainGridComponentOpacity;
+  }
+
+  /**
+   * Get current card-item (inset, chip, control) opacity percentage
+   */
+  getItemOpacity() {
+    return this._itemOpacity;
   }
 
   /**
@@ -1045,6 +1058,22 @@ class ThemeManager {
       "componentOpacity",
       opacityPercent,
       this._mainGridComponentOpacity,
+    );
+    this.applyTheme();
+
+    if (save) {
+      this.saveThemeSettings();
+    }
+  }
+
+  /**
+   * Set card-item (inset, chip, control) opacity percentage
+   */
+  setItemOpacity(opacityPercent, save = true) {
+    this._itemOpacity = SettingsRegistry.coerce(
+      "itemOpacity",
+      opacityPercent,
+      this._itemOpacity,
     );
     this.applyTheme();
 
@@ -1318,6 +1347,7 @@ class ThemeManager {
       root,
       surfaceTokens,
       resolvedHighlightTokens,
+      Number((this._itemOpacity / 100).toFixed(3)),
     );
   }
 
@@ -1628,6 +1658,7 @@ class ThemeManager {
           glassEnabled: this._glassEnabled,
           glassOpacity: this._glassOpacity,
           componentOpacity: this._mainGridComponentOpacity,
+          itemOpacity: this._itemOpacity,
           modalOpacity: this._modalOpacity,
           accentOpacity: this._accentOpacity,
         },

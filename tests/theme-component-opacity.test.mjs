@@ -151,6 +151,48 @@ test("componentOpacity = 35 writes scaled surface tokens on :root while highligh
   );
 });
 
+test("itemOpacity drives --item-opacity-factor independently of componentOpacity and persists", () => {
+  const document = loadPageDom("index.html");
+  const window = document.defaultView;
+  for (const relPath of THEME_SCRIPTS) {
+    window.eval(fs.readFileSync(path.join(repoRoot, relPath), "utf8"));
+  }
+  const saved = [];
+  const themes = new window.ThemeManager({
+    getSettings: () => ({ theme: {} }),
+    saveSettings(s) { saved.push(s.theme.itemOpacity); },
+  });
+  const root = document.documentElement;
+
+  assert.equal(
+    root.style.getPropertyValue("--item-opacity-factor"),
+    "1",
+    "defaults to 100%",
+  );
+
+  themes.setMainGridComponentOpacity(0);
+  themes.setItemOpacity(40);
+
+  assert.equal(root.style.getPropertyValue("--component-opacity-factor"), "0");
+  assert.equal(root.style.getPropertyValue("--item-opacity-factor"), "0.4");
+  assert.equal(themes.getItemOpacity(), 40);
+
+  // Clamped to the 0..100 rule.
+  themes.setItemOpacity(240);
+  assert.equal(themes.getItemOpacity(), 100);
+
+  // Persisted with the rest of the theme block; save=false skips the write.
+  saved.length = 0;
+  themes.setItemOpacity(55, false);
+  assert.deepEqual(saved, []);
+  themes.setItemOpacity(55);
+  assert.deepEqual(saved, [55]);
+
+  const slider = document.getElementById("themeItemOpacity");
+  assert.ok(slider, "index.html must ship the Item Opacity slider");
+  assert.equal(slider.max, "100");
+});
+
 test("accentOpacity slider UI, Chrome & Controls Opacity label, and 0%/75%/100% accent token scaling", () => {
   const { document, themes } = bootThemes();
   const root = document.documentElement;
@@ -229,6 +271,7 @@ test("turning glass off removes all component vars and sets surface blur factor 
 
 test("the stylesheet declares tiered surface defaults and dashboard + per-card local scopes", () => {
   assertRootDeclaration("--surface-opacity", "0.5");
+  assertRootDeclaration("--item-opacity-factor", "1");
   assertRootDeclaration("--surface-blur-factor", "1");
   assertRootDeclaration("--surface-tint-rgb", "255, 255, 255");
   assertRootDeclaration("--glass-bg-subtle", "var(--surface-inset)");
@@ -312,6 +355,22 @@ test("the stylesheet declares tiered surface defaults and dashboard + per-card l
       `Local Tiered Derivation must recompute ${token}`,
     );
   }
+  for (const token of [
+    "--surface-inset",
+    "--surface-control",
+    "--surface-border",
+  ]) {
+    assert.match(
+      localDerivationRule.style.getPropertyValue(token),
+      /var\(--item-opacity-factor\)/,
+      `${token} must follow Item Opacity, not Component Opacity`,
+    );
+  }
+  assert.match(
+    localDerivationRule.style.getPropertyValue("--surface-scrim"),
+    /var\(--surface-opacity\)/,
+    "the card scrim stays on Component Opacity",
+  );
 });
 
 test("all 6 reported opaque widget selectors read surface-opacity and surface-blur-factor tokens", () => {
@@ -332,14 +391,18 @@ test("all 6 reported opaque widget selectors read surface-opacity and surface-bl
   // 2. Search bar input (resting scales by --surface-opacity; focus remains visible)
   const searchInput = ruleFor(".search-bar-input");
   assert.ok(searchInput, "no .search-bar-input rule");
-  assert.match(searchInput.style.getPropertyValue("background"), /var\(--surface-opacity\)/);
-  assert.match(searchInput.style.getPropertyValue("border"), /var\(--surface-opacity\)/);
+  assert.match(searchInput.style.getPropertyValue("background"), /var\(--item-opacity-factor\)/);
+  assert.match(searchInput.style.getPropertyValue("border"), /var\(--item-opacity-factor\)/);
+  assertRule(".todo-input", {
+    background: "var(--surface-control)",
+    border: "1px solid var(--surface-border)",
+  });
 
   // 3. Search bar buttons
   const searchBtn = ruleFor(".search-bar-btn");
   assert.ok(searchBtn, "no .search-bar-btn rule");
   assert.equal(collapse(searchBtn.style.getPropertyValue("background")), "var(--surface-control)");
-  assert.match(searchBtn.style.getPropertyValue("border"), /var\(--surface-opacity\)/);
+  assert.match(searchBtn.style.getPropertyValue("border"), /var\(--item-opacity-factor\)/);
 
   // 4. Flashcard flip/study card
   const flashcard = ruleFor(".flashcard-flip-card");

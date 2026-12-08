@@ -41,14 +41,30 @@ function bootPage(theme = {}) {
   return { document, window, themes, saved };
 }
 
-test("the Modal Opacity group follows the Component Opacity group, at 97%", () => {
+test("the opacity groups run Component, Item, Modal in the Themes panel, at 0/100/97%", () => {
   const { document } = bootPage();
   const modalGroup = document.getElementById("themeModalOpacityGroup");
+  const itemGroup = document.getElementById("themeItemOpacityGroup");
 
   assert.equal(
-    modalGroup.previousElementSibling,
+    itemGroup.previousElementSibling,
     document.getElementById("themeComponentOpacityGroup"),
   );
+  assert.equal(modalGroup.previousElementSibling, itemGroup);
+  assert.equal(
+    itemGroup.querySelector(".setting-label").textContent.trim(),
+    "Item Opacity",
+  );
+  assert.equal(
+    itemGroup.querySelector(".setting-hint").textContent.replace(/\s+/g, " ").trim(),
+    "Controls the inputs, chips, badges, and bars inside main grid cards, independently of Component Opacity.",
+  );
+  assert.equal(document.getElementById("themeItemOpacity").value, "100");
+  assert.equal(
+    document.getElementById("themeItemOpacityValue").textContent.trim(),
+    "100%",
+  );
+
   assert.equal(
     modalGroup.querySelector(".setting-label").textContent.trim(),
     "Modal Opacity",

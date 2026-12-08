@@ -117,31 +117,31 @@
   --glass-opacity-factor: var(--surface-opacity);
   --surface-inset: rgba(
     var(--surface-tint-rgb),
-    calc(0.06 * var(--surface-opacity))
+    calc(0.06 * var(--item-opacity-factor))
   );
   --surface-inset-strong: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-inset-hover: rgba(
     var(--surface-tint-rgb),
-    calc(0.11 * var(--surface-opacity))
+    calc(0.11 * var(--item-opacity-factor))
   );
   --surface-control: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-control-hover: rgba(
     var(--surface-tint-rgb),
-    calc(0.14 * var(--surface-opacity))
+    calc(0.14 * var(--item-opacity-factor))
   );
   --surface-border-subtle: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-border: rgba(
     var(--surface-tint-rgb),
-    calc(0.12 * var(--surface-opacity))
+    calc(0.12 * var(--item-opacity-factor))
   );
   --surface-scrim: rgba(0, 0, 0, calc(0.32 * var(--surface-opacity)));
   --scrim-rgb: 0, 0, 0;
@@ -291,6 +291,7 @@
   --theme-highlight-shadow: 0 8px 18px
     color-mix(in srgb, var(--primary-dark) 32%, transparent);
   --component-opacity-factor: var(--surface-opacity);
+  --item-opacity-factor: 1;
   --component-blur-factor: var(--surface-blur-factor);
   --component-glass-bg: var(--glass-bg);
   --component-glass-bg-hover: var(--glass-bg-hover);
@@ -413,31 +414,31 @@ html:not([data-glass-enabled="false"]) .floating-card:not([data-glass-enabled]),
 [data-glass-enabled] {
   --surface-inset: rgba(
     var(--surface-tint-rgb),
-    calc(0.06 * var(--surface-opacity))
+    calc(0.06 * var(--item-opacity-factor))
   );
   --surface-inset-strong: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-inset-hover: rgba(
     var(--surface-tint-rgb),
-    calc(0.11 * var(--surface-opacity))
+    calc(0.11 * var(--item-opacity-factor))
   );
   --surface-control: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-control-hover: rgba(
     var(--surface-tint-rgb),
-    calc(0.14 * var(--surface-opacity))
+    calc(0.14 * var(--item-opacity-factor))
   );
   --surface-border-subtle: rgba(
     var(--surface-tint-rgb),
-    calc(0.08 * var(--surface-opacity))
+    calc(0.08 * var(--item-opacity-factor))
   );
   --surface-border: rgba(
     var(--surface-tint-rgb),
-    calc(0.12 * var(--surface-opacity))
+    calc(0.12 * var(--item-opacity-factor))
   );
   --surface-scrim: rgba(var(--scrim-rgb), calc(0.32 * var(--surface-opacity)));
   --action-btn-border-color: var(--glass-border);
@@ -4492,8 +4493,8 @@ textarea.notes-editor:focus {
 .todo-input {
   flex: 1;
   padding: var(--spacing-md);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: var(--surface-control);
+  border: 1px solid var(--surface-border);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 1rem;
@@ -8669,8 +8670,8 @@ html[data-theme-mode="light"]
   height: 44px;
   padding: 0 var(--spacing-md);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(var(--sb-accent-rgb), calc(0.22 * var(--surface-opacity)));
-  background: rgba(var(--sb-accent-rgb), calc(0.12 * var(--surface-opacity)));
+  border: 1px solid rgba(var(--sb-accent-rgb), calc(0.22 * var(--item-opacity-factor)));
+  background: rgba(var(--sb-accent-rgb), calc(0.12 * var(--item-opacity-factor)));
   color: var(--text-primary);
   caret-color: rgb(var(--sb-accent-rgb));
   outline: none;
@@ -8687,7 +8688,7 @@ html[data-theme-mode="light"]
 
 .search-bar-input:focus {
   border-color: rgba(var(--sb-accent-rgb), 0.55);
-  background: rgba(var(--sb-accent-rgb), calc(0.16 * var(--surface-opacity)));
+  background: rgba(var(--sb-accent-rgb), calc(0.16 * var(--item-opacity-factor)));
   box-shadow: 0 0 0 3px rgba(var(--sb-accent-rgb), 0.22);
 }
 
@@ -8695,7 +8696,7 @@ html[data-theme-mode="light"]
   width: 44px;
   height: 44px;
   border-radius: var(--radius-full);
-  border: 1px solid rgba(var(--sb-accent-rgb), calc(0.22 * var(--surface-opacity)));
+  border: 1px solid rgba(var(--sb-accent-rgb), calc(0.22 * var(--item-opacity-factor)));
   background: var(--surface-control);
   color: var(--text-primary);
   cursor: pointer;
@@ -17233,8 +17234,8 @@ body.sidebar-mode .sidebar-zone .weather-chart {
   padding: var(--spacing-xs) var(--spacing-sm);
   border-radius: var(--radius-lg);
   border: 1px solid
-    rgba(var(--accent-gold-rgb), calc(0.6 * var(--surface-opacity)));
-  background: rgba(var(--accent-gold-rgb), calc(0.1 * var(--surface-opacity)));
+    rgba(var(--accent-gold-rgb), calc(0.6 * var(--item-opacity-factor)));
+  background: rgba(var(--accent-gold-rgb), calc(0.1 * var(--item-opacity-factor)));
   backdrop-filter: blur(
     calc(10px * var(--ui-blur-multiplier) * var(--surface-blur-factor, 1))
   );

@@ -148,6 +148,18 @@
     }
     this.updateThemeComponentOpacityLabel();
 
+    // Load card-item opacity
+    const itemOpacity = SettingsRegistry.coerce(
+      "itemOpacity",
+      themeSettings.itemOpacity,
+      window.dashboard?.themes?.getItemOpacity?.() ??
+        SettingsRegistry.defaultOf("itemOpacity"),
+    );
+    if (this.themeItemOpacity) {
+      this.themeItemOpacity.value = String(itemOpacity);
+    }
+    this.updateThemeItemOpacityLabel();
+
     // Load modal panel opacity
     const modalOpacity = SettingsRegistry.coerce(
       "modalOpacity",
@@ -266,6 +278,17 @@
       );
       this.themeComponentOpacity.value = String(clamped);
       this.themeComponentOpacityValue.textContent = clamped + "%";
+    }
+  }
+
+  updateThemeItemOpacityLabel() {
+    if (this.themeItemOpacityValue && this.themeItemOpacity) {
+      const clamped = SettingsRegistry.coerce(
+        "itemOpacity",
+        parseInt(this.themeItemOpacity.value, 10),
+      );
+      this.themeItemOpacity.value = String(clamped);
+      this.themeItemOpacityValue.textContent = clamped + "%";
     }
   }
 

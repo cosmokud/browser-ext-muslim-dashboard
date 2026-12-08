@@ -74,6 +74,7 @@ class ThemeTokens {
 
   static COMPONENT_SURFACE_CSS_VARS = [
     "--component-opacity-factor",
+    "--item-opacity-factor",
     "--component-blur-factor",
     "--component-glass-bg",
     "--component-glass-bg-hover",
@@ -611,7 +612,12 @@ class ThemeTokens {
     }
   }
 
-  static applyComponentSurfaceTokens(root, surfaceTokens, highlightTokens = null) {
+  static applyComponentSurfaceTokens(
+    root,
+    surfaceTokens,
+    highlightTokens = null,
+    itemOpacityRatio,
+  ) {
     if (!root?.style) return;
 
     if (surfaceTokens) {
@@ -619,6 +625,12 @@ class ThemeTokens {
         root.style.setProperty(
           "--component-opacity-factor",
           String(surfaceTokens.opacityRatio),
+        );
+      }
+      if (itemOpacityRatio !== undefined) {
+        root.style.setProperty(
+          "--item-opacity-factor",
+          String(itemOpacityRatio),
         );
       }
       if (surfaceTokens.blurFactor !== undefined) {

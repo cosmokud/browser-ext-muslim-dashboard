@@ -231,6 +231,8 @@ test("prayer notification offsets and the panel opacities read one rule each", (
     "offsets are whole minutes",
   );
   assert.equal(registry.coerce("componentOpacity", 240), 100);
+  assert.equal(settings.theme.itemOpacity, 100);
+  assert.equal(registry.coerce("itemOpacity", 33.6), 34);
   assert.equal(registry.defaultOf("modalOpacity"), 97);
   assert.equal(registry.coerce("modalOpacity", -1), 0);
   assert.equal(

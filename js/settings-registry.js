@@ -54,6 +54,7 @@ class SettingsRegistry {
     // lead time (shared with js/quran-recitation.js).
     uiBlurPower: { default: 100, min: 0, max: 200, round: true },
     componentOpacity: { default: 0, min: 0, max: 100, round: true },
+    itemOpacity: { default: 100, min: 0, max: 100, round: true },
     modalOpacity: { default: 97, min: 0, max: 100, round: true },
     accentOpacity: { default: 75, min: 0, max: 100, round: true },
     "theme.glassEnabled": { default: true, boolean: true },
@@ -160,6 +161,7 @@ class SettingsRegistry {
     glassEnabled: "theme.glassEnabled",
     glassOpacity: "glassOpacity",
     componentOpacity: "componentOpacity",
+    itemOpacity: "itemOpacity",
     modalOpacity: "modalOpacity",
     accentOpacity: "accentOpacity",
     backgroundAwareFontColorEnabled: "theme.backgroundAwareFontColorEnabled",
@@ -174,6 +176,7 @@ class SettingsRegistry {
       glassEnabled: SettingsRegistry.defaultOf("theme.glassEnabled"),
       glassOpacity: SettingsRegistry.defaultOf("glassOpacity"),
       componentOpacity: SettingsRegistry.defaultOf("componentOpacity"),
+      itemOpacity: SettingsRegistry.defaultOf("itemOpacity"),
       modalOpacity: SettingsRegistry.defaultOf("modalOpacity"),
       accentOpacity: SettingsRegistry.defaultOf("accentOpacity"),
       backgroundAwareFontColorEnabled: SettingsRegistry.defaultOf(
