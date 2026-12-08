@@ -342,16 +342,17 @@
     var(--glass-bg-hover) 76%,
     transparent 24%
   );
-  /* Thumb fades with Item Opacity but keeps a faint outline so it never fully disappears */
+  /* Thumb fades with Item Opacity over a fixed faint tint so it never fully disappears.
+     Uses a plain rgba() base: a nested color-mix() via var() fails to resolve in Chrome. */
   --scrollbar-thumb: color-mix(
     in srgb,
     var(--primary-light) calc(var(--item-opacity-factor) * 100%),
-    var(--glass-border)
+    rgba(var(--surface-tint-rgb), 0.28)
   );
   --scrollbar-thumb-hover: color-mix(
     in srgb,
     var(--primary-color) calc(var(--item-opacity-factor) * 100%),
-    var(--glass-border)
+    rgba(var(--surface-tint-rgb), 0.42)
   );
 }
 
@@ -654,6 +655,7 @@ html[data-highest-visual-fidelity="false"]:not([data-performance-mode="true"])
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgba(var(--surface-tint-rgb), 0.22);
   min-height: 24px;
 }
 
